@@ -79,6 +79,7 @@ const EVENTS=[
  {id:'drums',date:'2026-12-11',time:'16:00–17:30',place:'amphi',cat:'music',color:'orange',culture:'africa',icon:'drum'},
  {id:'karaoke',date:'2026-12-12',time:'18:00–20:00',place:'amphi',cat:'music',color:'butter',culture:'ph',icon:'mic'},
  {id:'hanukkah',date:'2026-12-14',time:'17:00–18:30',place:'amphi',cat:'holiday',color:'lilac',culture:'il',icon:'sparkle'},
+ {id:'lang',date:'2026-12-17',time:'19:00–20:30',place:'art',cat:'community',color:'lilac',culture:'all',icon:'chat'},
  {id:'bollywood',date:'2026-12-16',time:'18:00–19:00',place:'amphi',cat:'dance',color:'orange',culture:'in',icon:'music'},
  {id:'coffee',date:'2026-12-18',time:'16:00–17:30',place:'art',cat:'community',color:'sage',culture:'er',icon:'users'},
  {id:'kids',date:'2026-12-20',time:'10:00–12:00',place:'art',cat:'kids',color:'butter',culture:'all',icon:'palette'},
@@ -98,7 +99,7 @@ let SONGS=[
  {c:'ns',k:'song_ns',by:'Rachel',color:'lilac-s'}
 ];
 /* Real neighborhood services — verified December 2026 (see README in reply) */
-const HOOD_CATS=['all','health','aid','support','kids','emergency'];
+const HOOD_CATS=['all','orgs','health','aid','support','kids','emergency'];
 const SERVICES=[
  {id:'kupot',cat:'health',icon:'cross',color:'blush',
   phones:[['Clalit · כללית','*2700','https://www.clalit.co.il'],['Maccabi · מכבי','*3555','https://www.maccabi4u.co.il'],['Meuhedet · מאוחדת','*3833','https://www.meuhedet.co.il'],['Leumit · לאומית','*507','https://www.leumit.co.il']]},
@@ -111,6 +112,26 @@ const SERVICES=[
  {id:'eran',cat:'support',icon:'chat',color:'lilac',hoursKey:'allDay',phone:'1201'}
 ];
 
+/* Organizations already active around the garden — official sites, December 2026.
+   ll = real coordinates (OpenStreetMap); Dror is a street only, CEC has no published address so no pin. */
+const LIB='https://www.thegardenlibrary.com/';
+const ORGS=[
+ {id:'lib',icon:'book',color:'sage',ll:[32.05768,34.77838],tKey:'sv_lib_t',addrKey:'sv_lib_a',map:'ספריית גן לוינסקי תל אביב',web:LIB,vol:LIB+'copy-of-%D7%9C%D7%AA%D7%A8%D7%95%D7%9E%D7%94'},
+ {id:'hagra',icon:'palette',color:'orange',ll:[32.05930,34.78180],addr:{he:'הגר״א 28, תל אביב־יפו',en:'28 HaGra St, Tel Aviv-Yafo'},map:'HaGra 28, Tel Aviv',hoursKey:'or_hagra_h',phone:'03-7242942',web:'https://www.tel-aviv.gov.il/Residents/CommunityAndSports/Pages/Agra.aspx'},
+ {id:'mesila',icon:'hand',color:'butter',ll:[32.05685,34.77574],tKey:'sv_mesila_t',dKey:'sv_mesila_d',addr:{he:'וולפסון 66, תל אביב־יפו',en:'66 Wolfson St, Tel Aviv-Yafo'},map:'Wolfson 66, Tel Aviv',phone:'03-7248238',web:'https://www.tel-aviv.gov.il/Residents/HealthAndSocial/Pages/Mesila.aspx'},
+ {id:'haratzif',chk:true,icon:'sparkle',color:'lilac',ll:[32.06090,34.77863],addr:{he:'הגליל 6, תל אביב־יפו',en:'6 HaGalil St, Tel Aviv-Yafo'},map:'HaGalil 6, Tel Aviv',web:'https://www.tel-aviv.gov.il/Business/BusinessLicense/Pages/Haratzif.aspx'},
+ {id:'dror',chk:true,icon:'heart',color:'blush',ll:[32.05168,34.78267],addrKey:'or_dror_a'},
+ {id:'shapira',icon:'users',color:'orange',ll:[32.05029,34.78091],addr:{he:'ישראל מסלנט 27, תל אביב־יפו',en:'27 Israel MiSalant St, Tel Aviv-Yafo'},map:'ישראל מסלנט 27, תל אביב',web:'https://www.tel-aviv.gov.il/Residents/CommunityAndSports/Pages/Shapira.aspx'},
+ {id:'cec',icon:'chat',color:'lilac',addrKey:'or_cec_a',web:LIB+'copy-of-%D7%9E%D7%A8%D7%9B%D7%96-%D7%99%D7%9C%D7%93%D7%99%D7%9D-%D7%95%D7%A0%D7%95%D7%A2%D7%A8'}
+];
+/* Language-exchange neighbors: invented demo nicknames [nickname, teaches, wants to learn] */
+const SWAPS=[
+ ['Selam','ti','he'],['Noa','he','ti'],['Yossi','he','ar'],['Amir','ar','he'],['Grace','tl','he'],['Dafna','he','tl'],
+ ['Nok','th','he'],['Tomer','he','th'],['Asha','hi','he'],['Michal','he','hi'],['Hana','am','he'],['Roni','he','am'],
+ ['Irina','ru','he'],['Gil','he','ru'],['Lucía','es','he'],['Maya','he','es'],['David','en','he'],['Shira','he','en'],
+ ['Jun','tl','en'],['Samuel','en','ti'],['Musa','ar','en'],['Ploy','th','en'],['Ravi','hi','en'],['Abebe','am','en'],['Oleg','ru','en'],['Carlos','es','en'],['Filmon','ti','en']
+];
+
 /* ---------- State ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('kis_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kis_'+k,JSON.stringify(v))}catch(e){}}};
 let uiLang=store.get('uiLang',null);
@@ -119,7 +140,8 @@ let pendingLang='he';
 try{const q=new URLSearchParams(location.search).get('lang');if(q&&I18N[q])uiLang=q}catch(e){}
 let rsvp=new Set(store.get('rsvp',['drums','coffee']));
 let requested=new Set(store.get('req',[]));
-let evFilter='all', comTab='stage', hoodFilter='all';
+let evFilter='all', comTab='lang', hoodFilter='all', orgSel='lib';
+let lgTeach=store.get('lgTeach',null), lgLearn=store.get('lgLearn',null), meets=new Set(store.get('meets',[]));
 const cur=()=>uiLang||pendingLang;
 function t(k,x){const v=(I18N[cur()]&&I18N[cur()][k])??I18N.en[k]??I18N.he[k]??k;return x===undefined?v:v.replace('{x}',x)}
 const isHe=()=>cur()==='he';
@@ -183,7 +205,7 @@ function vWelcome(){
    <div class="b blob1 bg-lilac" style="width:190px;height:170px;inset-inline-start:-14px;top:10px;font-size:15px">שלום · Hello<br>ሰላም · Salamat</div>
    <div class="b blob2 bg-butter" style="width:150px;height:150px;inset-inline-end:10px;top:0;font-size:15px">สวัสดี<br>नमस्ते</div>
    <div class="b blob3 bg-sage" style="width:180px;height:120px;inset-inline-end:60px;top:150px;font-size:15px">مرحبا · Привет<br>Hola</div>
-   <div class="flower" style="inset-inline-start:150px;top:150px">${flower(84,'#F0A265',9)}</div>
+   <div class="flower" style="inset-inline-start:24px;top:186px">${flower(64,'#F0A265',9)}</div>
   </div>
   <p class="eyebrow">${t('appName')}</p>
   <h1 class="h1">${t('slogan1')}<br><em>${t('slogan2')}</em></h1>
@@ -200,7 +222,7 @@ function vWelcome(){
 function vHome(){
  const h=new Date().getHours(),active=h>=16&&h<20;
  const ev=upcoming(),next=ev[0],np=dparts(next.date);
- const tiles=[['community/stage','mic','orange','tStage'],['community/equip','box','sage','tEquip'],['join','brush','lilac','tWall'],['community/songs','music','butter','tSongs'],['hood/health','cross','blush','tClinics'],['hood/support','bench','sage','tBench']];
+ const tiles=[['community/lang','chat','butter','iwLang'],['events','calendar','sage','iwJoin'],['join','brush','orange','iwMake'],['community/stage','mic','lilac','iwStage'],['hood/orgs','hand','blush','iwGive'],['hood/support','bench','sage','iwTalk']];
  return `${head()}
  <p class="h3">${t('hello')}</p>
  <h1 class="h1" style="margin-top:4px">${t('slogan1')}<br><em>${t('slogan2')}</em></h1>
@@ -213,6 +235,13 @@ function vHome(){
   </button>
   <div class="anchor"><div class="avatar" aria-hidden="true">${t('anchorName')[0]}</div><div><b>${t('anchorName')}</b><p class="small muted">${active?t('anchorOn'):tm(t('anchorOff'))}</p></div></div>
  </section>
+ <section class="section" aria-labelledby="iwT">
+  <h2 id="iwT" class="h2">${t('iwT')}</h2>
+  <div class="tiles" style="margin-top:10px">
+   ${tiles.map(([h,i,c,k])=>`<button class="tap tile bg-${c}" data-go="${h}"><span class="ic-wrap">${ic(i)}</span><span class="go"><span class="h3">${t(k)}</span>${ic('arrow','sm')}</span></button>`).join('')}
+  </div>
+  <button class="tap help-row" data-go="hood/health">${ic('cross')}<span class="h3">${t('iwHelp')}</span>${ic('arrow','sm')}</button>
+ </section>
  <section class="section" aria-labelledby="upT">
   <div class="row between"><h2 id="upT" class="h2">${t('comingUp')}</h2><a href="#events" class="pill" style="background:var(--paper);text-decoration:none;min-height:44px;padding-inline:16px">${t('seeAll')} ${ic('arrow','sm')}</a></div>
   <div class="hscroll" style="margin-top:10px">
@@ -221,9 +250,6 @@ function vHome(){
     <div><p class="h3">${esc(t('ev_'+e.id+'_t'))}</p><p class="small" style="margin-top:2px"><span dir="ltr">${e.time.split('–')[0]}</span> · ${t('place_'+e.place)}</p></div></button>`}).join('')}
   </div>
  </section>
- <section class="section"><div class="tiles">
-  ${tiles.map(([h,i,c,k])=>`<button class="tap tile bg-${c}" data-go="${h}"><span class="ic-wrap">${ic(i)}</span><span><span class="h3" style="display:block">${t(k)}</span><span class="go"><span class="small" style="font-weight:500">${t(k+'S')}</span>${ic('arrow','sm')}</span></span></button>`).join('')}
- </div></section>
  ${footNote()}`;
 }
 function footNote(){return `<p class="demo-note">${t('demoNote')}${t('transNote')?'<br>'+t('transNote'):''}</p>`}
@@ -355,10 +381,12 @@ function vJoined(){
 }
 
 function vCommunity(){
- const tabs=[['stage','tabStage'],['equip','tabEquip'],['songs','tabSongs']];
- if(!tabs.some(x=>x[0]===comTab))comTab='stage';
+ const tabs=[['lang','tabLang'],['stage','tabStage'],['equip','tabEquip'],['songs','tabSongs']];
+ if(!tabs.some(x=>x[0]===comTab))comTab='lang';
  let body='';
- if(comTab==='stage'){
+ if(comTab==='lang'){
+  body=vLang();
+ }else if(comTab==='stage'){
   body=`<section class="card bg-orange-s section"><p>${t('stageLead')}</p></section>
   <form id="stageForm" class="stack section" novalidate>
    <fieldset class="field"><legend class="lbl">${t('stageWhat')}</legend><div class="opt-grid">
@@ -384,6 +412,70 @@ function vCommunity(){
  <div class="tabs section" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${k===comTab}" data-tab="${k}">${t(l)}</button>`).join('')}</div>
  <div role="tabpanel">${body}</div>`;
 }
+
+/* ---------- שפה תמורת שפה ---------- */
+const lname=c=>`<bdi lang="${c}">${langInfo(c)[1]}</bdi>`;
+function lgDefaults(){ // start from the app language, so there is a result right away
+ if(!lgTeach)lgTeach=cur();
+ if(!lgLearn||lgLearn===lgTeach)lgLearn=lgTeach==='he'?'ti':'he';
+}
+function vLang(){
+ lgDefaults();const e=EVENTS.find(x=>x.id==='lang'),p=dparts(e.date);
+ const row=(kind,sel,label)=>`<div class="section"><p class="h3" id="${kind}L">${t(label)}</p><div class="chips lg-chips" role="group" aria-labelledby="${kind}L">
+  ${LANGS.map(([c,n,,dir])=>`<button class="chip" data-${kind}="${c}" lang="${c}" dir="${dir}" aria-pressed="${c===sel}">${n}</button>`).join('')}</div></div>`;
+ return `<section class="card bg-butter section" style="border-radius:var(--r-xl);padding:20px"><h2 class="h2">${t('lgT')}</h2><p style="margin-top:6px">${t('lgLead')}</p>
+   <button class="tap lg-when" data-go="event/lang">${ic('calendar')}<span><b>${p.dow} ${p.day} ${p.mon} · <bdi dir="ltr">${e.time}</bdi></b><span class="small" style="display:block">${t('ev_lang_t')} · ${t('place_'+e.place)}</span></span>${ic('arrow','sm')}</button></section>
+  ${row('teach',lgTeach,'lgTeach')}${row('learn',lgLearn,'lgLearn')}
+  <section class="section" aria-labelledby="lgM"><h2 id="lgM" class="h2">${t('lgMatch')}</h2><div id="lgRes" class="stack" style="margin-top:10px" aria-live="polite">${lgResults()}</div></section>
+  <p class="lg-safe section">${ic('heart','sm')}<span>${t('lgSafe')}</span></p>${footNote()}`;
+}
+function lgResults(){
+ const two=SWAPS.filter(s=>s[1]===lgLearn&&s[2]===lgTeach),one=SWAPS.filter(s=>s[1]===lgLearn&&s[2]!==lgTeach);
+ const list=[...two,...one].slice(0,3);
+ if(!list.length)return `<p class="card">${t('lgNone')}</p>`;
+ return list.map(s=>{const on=meets.has(s[0]),both=s[2]===lgTeach;
+  return `<article class="card lg-card"><div class="row"><span class="avatar bg-${both?'sage':'lilac'}" aria-hidden="true">${s[0][0]}</span><div style="flex:1;min-width:0"><h3 class="h3"><bdi>${esc(s[0])}</bdi></h3>
+   <p class="small">${t('lgTeaches')}: <b>${lname(s[1])}</b> · ${t('lgWants')}: <b>${lname(s[2])}</b></p>${both?`<span class="pill bg-sage-s" style="margin-top:6px">${ic('check','sm')}${t('lgTwo')}</span>`:''}</div></div>
+   <button class="btn ${on?'btn-light':'btn-dark'} btn-block" style="margin-top:12px" data-meet="${esc(s[0])}" aria-pressed="${on}">${on?ic('check'):ic('chat')} ${t('lgMeet')}</button></article>`}).join('');
+}
+function pickLang(kind,c){
+ if(kind==='teach'){if(c===lgLearn)lgLearn=lgTeach;lgTeach=c}else{if(c===lgTeach)lgTeach=lgLearn;lgLearn=c}
+ store.set('lgTeach',lgTeach);store.set('lgLearn',lgLearn);
+ $screen.querySelectorAll('[data-teach]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.teach===lgTeach));
+ $screen.querySelectorAll('[data-learn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.learn===lgLearn));
+ document.getElementById('lgRes').innerHTML=lgResults();
+}
+
+/* ---------- מפת הארגונים ---------- */
+const MAPW=320,MAPH=424;
+const xy=([la,lo])=>[(lo-34.7757)*94340*.3+62,(32.0609-la)*110900*.3+36]; // same scale on both axes: 0.3px per metre
+function orgCard(){
+ const i=ORGS.findIndex(o=>o.id===orgSel),o=ORGS[i],addr=o.addr?addrOf(o.addr):t(o.addrKey);
+ const maps=o.map?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.map):'';
+ const link=(h,icn,txt,cls='btn-light')=>`<a class="btn ${cls}" href="${h}" ${h.startsWith('tel')?'':'target="_blank" rel="noopener"'}>${ic(icn,'sm')} ${txt}</a>`;
+ return `<article class="svc bg-${o.color}-s"><div class="row" style="align-items:flex-start"><span class="ic-wrap bg-${o.color}">${ic(o.icon)}</span><div style="flex:1;min-width:0"><h3 class="h3">${i+1}. ${t(o.tKey||'or_'+o.id+'_t')}</h3><p class="small" style="margin-top:2px">${t(o.dKey||'or_'+o.id+'_d')}</p></div></div>
+  <ul class="svc-meta"><li>${ic('pin','sm')}<span>${esc(addr)}${o.chk?` · <b>${t('orChk')}</b>`:''}</span></li>${o.hoursKey?`<li>${ic('clock','sm')}<span>${tm(t(o.hoursKey))}</span></li>`:''}</ul>
+  <div class="idea"><p class="small" style="font-weight:700">${ic('sparkle','sm')} ${t('orIdea')}</p><p>${t('or_'+o.id+'_i')}</p></div>
+  <div class="svc-actions">${o.vol?link(o.vol,'hand',t('orVol'),'btn-dark'):''}${o.phone?link('tel:'+o.phone,'phone',`<span dir="ltr">${o.phone}</span>`,'btn-dark'):''}${maps?link(maps,'pin',t('directions')):''}${o.web?link(o.web,'external',t('website')):''}</div></article>`;
+}
+function vOrgs(){
+ const g=xy(ORGS[0].ll),bus=xy([32.05535,34.77998]),pins=ORGS.filter(o=>o.ll);
+ return `<h2 class="h2 section">${t('orT')}</h2><p class="muted" style="margin-top:4px">${t('orLead')}</p>
+ <div class="omap" dir="ltr" role="group" aria-label="${esc(t('orMap'))}" style="aspect-ratio:${MAPW}/${MAPH}">
+  <svg viewBox="0 0 ${MAPW} ${MAPH}" aria-hidden="true">
+   <path d="M${g[0]-34} ${g[1]-8}c4-30 44-38 62-18s10 48-14 52-52-4-48-34z" fill="#B9C8A5"/>
+   ${pins.slice(1).map(o=>{const q=xy(o.ll);return `<path d="M${g[0]} ${g[1]}L${q[0]} ${q[1]}" stroke="#A9679D" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>`}).join('')}
+   <rect x="${bus[0]-20}" y="${bus[1]-13}" width="40" height="26" rx="8" fill="#DAC6D6"/></svg>
+  <span class="olabel" style="left:${g[0]/MAPW*100}%;top:${(g[1]-62)/MAPH*100}%" dir="auto">${t('gardenName')}</span>
+  <span class="olabel" style="left:${bus[0]/MAPW*100}%;top:${(bus[1]+24)/MAPH*100}%" dir="auto">${t('orBus')}</span>
+  ${pins.map(o=>{const q=xy(o.ll),n=ORGS.indexOf(o)+1;return `<button class="opin" data-org="${o.id}" aria-pressed="${o.id===orgSel}" aria-label="${n}. ${esc(t(o.tKey||'or_'+o.id+'_t'))}" style="left:${q[0]/MAPW*100}%;top:${q[1]/MAPH*100}%">${n}</button>`}).join('')}
+ </div>
+ <div id="orgCard" aria-live="polite" style="margin-top:12px">${orgCard()}</div>
+ <div class="olist section">${ORGS.map((o,i)=>`<button data-org="${o.id}" aria-pressed="${o.id===orgSel}"><b>${i+1}</b><span>${t(o.tKey||'or_'+o.id+'_t')}</span></button>`).join('')}</div>
+ <p class="lg-safe section">${ic('sparkle','sm')}<span>${t('orNote')}</span></p>`;
+}
+function pickOrg(id,fromList){orgSel=id;$screen.querySelectorAll('[data-org]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.org===id));
+ const c=document.getElementById('orgCard');c.innerHTML=orgCard();c.scrollIntoView({block:fromList?'center':'nearest'})}
 
 /* ---------- נווה שאנן שלי ---------- */
 function svcCard(s){
@@ -442,6 +534,7 @@ function vHood(){
  <div class="chips section" role="group" aria-label="${t('filterBy')}">
   ${HOOD_CATS.map(k=>`<button class="chip" data-hood="${k}" aria-pressed="${k===f}">${t('h_'+k)}</button>`).join('')}
  </div>
+ ${f==='orgs'?vOrgs():''}${f==='all'?`<button class="tap help-row bg-lilac" data-go="hood/orgs" style="margin:8px 0 12px">${ic('map')}<span class="h3">${t('orT')}</span>${ic('arrow','sm')}</button>`:''}
  ${f==='support'?support:''}
  <div class="stack" style="margin-top:8px">${svcs.map(svcCard).join('')}</div>
  ${f!=='support'?support:''}
@@ -456,12 +549,18 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-back')){history.length>1?history.back():go('home');return}
  if(b.dataset.go){if(b.dataset.go==='welcome-lang'){pendingLang=cur();uiLang=null;store.set('uiLang',null);history.replaceState(null,'',location.pathname);render();return}go(b.dataset.go);return}
  if(b.dataset.lang){pendingLang=b.dataset.lang;render();document.querySelector(`.lang[data-lang="${pendingLang}"]`)?.focus();return}
- if(b.hasAttribute('data-start')){uiLang=pendingLang;store.set('uiLang',uiLang);location.hash='home';render();return}
+ if(b.hasAttribute('data-start')){uiLang=pendingLang;if(store.get('lgTeach',null)===null)lgTeach=lgLearn=null;store.set('uiLang',uiLang);location.hash='home';render();return}
  if(b.dataset.filter){evFilter=b.dataset.filter;render();return}
  if(b.dataset.hood){hoodFilter=b.dataset.hood;history.replaceState(null,'','#hood/'+hoodFilter);render();return}
  if(b.dataset.rsvp){const id=b.dataset.rsvp;rsvp.has(id)?rsvp.delete(id):rsvp.add(id);store.set('rsvp',[...rsvp]);render();if(rsvp.has(id))toast(t('goingOn'));return}
  if(b.dataset.req){requested.add(b.dataset.req);store.set('req',[...requested]);render();toast(t('requested'));return}
  if(b.dataset.tab){comTab=b.dataset.tab;history.replaceState(null,'','#community/'+comTab);render();return}
+ if(b.dataset.teach){pickLang('teach',b.dataset.teach);return}
+ if(b.dataset.learn){pickLang('learn',b.dataset.learn);return}
+ if(b.dataset.meet){const id=b.dataset.meet,on=!meets.has(id);on?meets.add(id):meets.delete(id);store.set('meets',[...meets]);
+  if(on){rsvp.add('lang');store.set('rsvp',[...rsvp]);toast(t('lgSent'))}
+  document.getElementById('lgRes').innerHTML=lgResults();document.querySelector(`[data-meet="${id}"]`)?.focus({preventScroll:true});return}
+ if(b.dataset.org){pickOrg(b.dataset.org,!b.classList.contains('opin'));return}
  if(b.id==='breathBtn'){breathing?stopBreath():startBreath();return}
 });
 document.addEventListener('keydown',e=>{const tab=e.target.closest('[role=tab]');if(!tab)return;const all=[...tab.parentElement.children];let i=all.indexOf(tab);const fwd=$dev.dir==='rtl'?'ArrowLeft':'ArrowRight',bwd=fwd==='ArrowLeft'?'ArrowRight':'ArrowLeft';if(e.key===fwd)i=(i+1)%all.length;else if(e.key===bwd)i=(i-1+all.length)%all.length;else return;e.preventDefault();all[i].click();setTimeout(()=>document.querySelector('[role=tab][aria-selected=true]')?.focus(),0)});
