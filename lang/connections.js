@@ -7,162 +7,560 @@
    תרגומים שאינם עברית ואנגלית הם טיוטה, וצריך לבדוק אותם עם דוברי השפה.
    ===================================================================== */
 Object.assign(I18N.he,{
-orChk:"הכתובת עוד לא אומתה",
+
 iwT:"אני רוצה…", iwJoin:"להצטרף לפעילות", iwLang:"ללמוד וללמד שפה", iwMake:"לצייר על הקיר", iwStage:"להופיע", iwGive:"להתנדב", iwTalk:"לדבר עם מישהו", iwHelp:"למצוא מרפאה או עזרה",
 tabLang:"שפות", lgT:"שפה תמורת שפה", lgLead:"מלמדים שכן או שכנה את השפה שלך, ולומדים את שלהם. נפגשים בשולחן בגינה.",
 lgTeach:"אני יכול/ה ללמד", lgLearn:"אני רוצה ללמוד", lgMatch:"שכנים שמתאימים לך", lgTwo:"מתאים לשני הצדדים", lgTeaches:"מלמד/ת", lgWants:"רוצה ללמוד", lgMeet:"ניפגש בשולחן", lgSent:"נרשם! ניפגש בשולחן השפות",
 lgNone:"עדיין אין התאמה. כדאי לבוא לשולחן השפות ולהכיר שכנים.", lgSafe:"נפגשים רק בגינה, ליד דמות העוגן. רואים רק כינוי, בלי טלפון ובלי כתובת.",
 ev_lang_t:"שולחן חילופי שפות", ev_lang_d:"יושבים יחד, מדברים חצי מהזמן בשפה אחת וחצי בשפה אחרת. לא צריך לדעת כלום מראש.",
-h_orgs:"מי פועל כאן", orT:"הכוחות שכבר כאן", orLead:"ארגונים ומרכזים שכבר פועלים בשכונה. לוחצים על מספר כדי להכיר.", orMap:"מפה סכמטית של הארגונים סביב גינת לוינסקי", orIdea:"רעיון לגינה", orNote:"הרעיונות לגינה הם הצעה שלנו. הם עוד לא סוכמו עם הארגונים.", orVol:"להתנדבות", orBus:"התחנה המרכזית",
-or_lib_d:"ספרייה ב־16 שפות, פעילות לילדים ושיעורי עברית ואנגלית בחינם בסופי שבוע. כ־120 מתנדבים.", or_lib_i:"הבית של שולחן השפות ושל המתנדבים.",
-or_hagra_t:"מרכז קהילתי הגר״א", or_hagra_d:"אומנות, סדנאות, קורסי שפה, הצגות וגינה קהילתית.", or_hagra_i:"סדנאות אומנות וציור על קיר המקלט.", or_hagra_h:"א׳–ה׳ 09:00–21:00",
-or_mesila_i:"חיבור לתמיכה ולזכויות, יחד עם דמות העוגן.",
-or_haratzif_t:"הרציף – מרכז יזמות", or_haratzif_d:"מרכז יזמות עירוני: מקום עבודה משותף בחינם, ייעוץ וסדנאות.", or_haratzif_i:"עזרה בפיתוח האפליקציה עם צעירים מהשכונה.",
-or_dror_t:"מרכז דרור", or_dror_d:"מרכז לקהילה חסרת המעמד, עם מועדון לילדים ולנוער.", or_dror_i:"פעילות אחר הצהריים לילדים ולנוער.", or_dror_a:"רחוב גולומב, שכונת שפירא",
-or_shapira_t:"מרכז קהילתי שפירא", or_shapira_d:"חוגים, ספורט, תרבות וספרייה לכל הגילאים. המרכז צפוי לעבור מקום כשתתחיל הבנייה.", or_shapira_i:"ספורט, ריקוד ואירועים משותפים לשתי השכונות.",
-or_cec_t:"מרכז חינוכי־קהילתי למבוגרים (CEC)", or_cec_d:"קורסי ערב של ספריית גן לוינסקי: שפות, מחשבים, צילום ותפירה. מנהלים אותו פעילים מהקהילות.", or_cec_i:"מורים ותלמידים פותחים שולחן שפות בגינה.", or_cec_a:"כתובת ושעות: דרך אתר הספרייה"
+h_orgs:"מי פועל כאן", orT:"הכוחות שכבר כאן", orVol:"להתנדבות", 
+
+or_hagra_t:"מרכז קהילתי הגר״א", or_hagra_d:"אומנות, סדנאות, קורסי שפה, הצגות וגינה קהילתית.", or_hagra_h:"א׳–ה׳ 09:00–21:00",
+
+or_haratzif_t:"הרציף – מרכז יזמות", or_haratzif_d:"מרכז יזמות עירוני: מקום עבודה משותף בחינם, ייעוץ וסדנאות.", 
+or_dror_t:"מרכז דרור",
+or_shapira_t:"מרכז קהילתי שפירא", or_shapira_d:"חוגים, ספורט, תרבות וספרייה לכל הגילאים. המרכז צפוי לעבור מקום כשתתחיל הבנייה.", 
+
 });
 Object.assign(I18N.en,{
-orChk:"Address not confirmed yet",
+
 iwT:"I want to…", iwJoin:"Join an activity", iwLang:"Learn and teach a language", iwMake:"Paint the wall", iwStage:"Perform", iwGive:"Volunteer", iwTalk:"Talk to someone", iwHelp:"Find a clinic or help",
 tabLang:"Languages", lgT:"Language for language", lgLead:"Teach a neighbor your language and learn theirs. You meet at a table in the garden.",
 lgTeach:"I can teach", lgLearn:"I want to learn", lgMatch:"Neighbors who match", lgTwo:"Good for both of you", lgTeaches:"Teaches", lgWants:"Wants to learn", lgMeet:"Meet at the table", lgSent:"Saved! See you at the language table",
 lgNone:"No match yet. Come to the language table and meet neighbors.", lgSafe:"You meet only in the garden, near the anchor person. People see only a nickname, no phone and no address.",
 ev_lang_t:"Language exchange table", ev_lang_d:"Sit together and talk half the time in one language and half in the other. No experience needed.",
-h_orgs:"Who is here", orT:"Already working here", orLead:"Groups and centers already active in the neighborhood. Tap a number to learn more.", orMap:"Schematic map of organizations around Levinsky Garden", orIdea:"Idea for the garden", orNote:"The garden ideas are our proposal. They have not been agreed with the organizations yet.", orVol:"Volunteer", orBus:"Central Bus Station",
-or_lib_d:"A library in 16 languages, activities for children, and free Hebrew and English lessons on weekends. About 120 volunteers.", or_lib_i:"Home of the language table and the volunteers.",
-or_hagra_t:"HaGra Community Center", or_hagra_d:"Art, workshops, language courses, shows and a community garden.", or_hagra_i:"Art workshops and painting on the shelter wall.", or_hagra_h:"Sun–Thu 09:00–21:00",
-or_mesila_i:"A link to support and rights, together with the anchor person.",
-or_haratzif_t:"HaRatzif – entrepreneurship center", or_haratzif_d:"City center for entrepreneurs: free shared workspace, advice and workshops.", or_haratzif_i:"Help developing the app with young people from the neighborhood.",
-or_dror_t:"Dror Center", or_dror_d:"A center for the community without legal status, with a club for children and teens.", or_dror_i:"Afternoon activities for children and teens.", or_dror_a:"Golomb St, Shapira neighborhood",
-or_shapira_t:"Shapira Community Center", or_shapira_d:"Classes, sports, culture and a library for all ages. It is expected to move when construction starts.", or_shapira_i:"Sports, dance and events shared by the two neighborhoods.",
-or_cec_t:"Community Education Center (CEC)", or_cec_d:"Evening courses by the Garden Library: languages, computers, photography and sewing. Led by activists from the communities.", or_cec_i:"Teachers and students open a language table in the garden.", or_cec_a:"Address and hours: via the library website"
+h_orgs:"Who is here", orT:"Already working here", orVol:"Volunteer", 
+
+or_hagra_t:"HaGra Community Center", or_hagra_d:"Art, workshops, language courses, shows and a community garden.", or_hagra_h:"Sun–Thu 09:00–21:00",
+
+or_haratzif_t:"HaRatzif – entrepreneurship center", or_haratzif_d:"City center for entrepreneurs: free shared workspace, advice and workshops.", 
+or_dror_t:"Dror Center",
+or_shapira_t:"Shapira Community Center", or_shapira_d:"Classes, sports, culture and a library for all ages. It is expected to move when construction starts.", 
+
 });
 Object.assign(I18N.ar,{
-orChk:"العنوان غير مؤكد بعد",
+
 iwT:"أريد أن…", iwJoin:"أنضم إلى نشاط", iwLang:"أتعلم وأعلّم لغة", iwMake:"أرسم على الجدار", iwStage:"أقدّم عرضًا", iwGive:"أتطوع", iwTalk:"أتحدث مع شخص", iwHelp:"أجد عيادة أو مساعدة",
 tabLang:"لغات", lgT:"لغة مقابل لغة", lgLead:"علّم جارك لغتك وتعلّم لغته. اللقاء حول طاولة في الحديقة.",
 lgTeach:"أستطيع أن أعلّم", lgLearn:"أريد أن أتعلم", lgMatch:"جيران مناسبون لك", lgTwo:"مناسب للطرفين", lgTeaches:"يعلّم", lgWants:"يريد أن يتعلم", lgMeet:"نلتقي عند الطاولة", lgSent:"تم التسجيل! نلتقي عند طاولة اللغات",
 lgNone:"لا يوجد تطابق بعد. تعال إلى طاولة اللغات وتعرّف على الجيران.", lgSafe:"اللقاء في الحديقة فقط، بالقرب من شخصية المرساة. يظهر اللقب فقط، بلا هاتف وبلا عنوان.",
 ev_lang_t:"طاولة تبادل اللغات", ev_lang_d:"نجلس معًا ونتحدث نصف الوقت بلغة ونصفه بلغة أخرى. لا حاجة إلى خبرة.",
-h_orgs:"من يعمل هنا", orT:"قوى موجودة هنا", orLead:"جمعيات ومراكز تعمل في الحي. اضغط على رقم للتعرف عليها.", orMap:"خريطة تخطيطية للمؤسسات حول حديقة ليفينسكي", orIdea:"فكرة للحديقة", orNote:"أفكار الحديقة هي اقتراح منا، ولم يتم الاتفاق عليها بعد مع المؤسسات.", orVol:"للتطوع", orBus:"المحطة المركزية",
-or_lib_d:"مكتبة بـ16 لغة، أنشطة للأطفال، ودروس مجانية بالعبرية والإنجليزية في نهاية الأسبوع. نحو 120 متطوعًا.", or_lib_i:"بيت طاولة اللغات والمتطوعين.",
-or_hagra_t:"المركز الجماهيري هغرا", or_hagra_d:"فنون، ورشات، دورات لغات، عروض وحديقة مجتمعية.", or_hagra_i:"ورشات فنية ورسم على جدار الملجأ.", or_hagra_h:"الأحد–الخميس 09:00–21:00",
-or_mesila_i:"صلة بالدعم والحقوق، مع شخصية المرساة.",
-or_haratzif_t:"هراتسيف – مركز ريادة الأعمال", or_haratzif_d:"مركز بلدي لرواد الأعمال: مساحة عمل مشتركة مجانية، استشارة وورشات.", or_haratzif_i:"المساعدة في تطوير التطبيق مع شباب الحي.",
-or_dror_t:"مركز درور", or_dror_d:"مركز لمن ليس لديهم وضع قانوني، مع نادٍ للأطفال والشباب.", or_dror_i:"أنشطة بعد الظهر للأطفال والشباب.", or_dror_a:"شارع غولومب، حي شابيرا",
-or_shapira_t:"المركز الجماهيري شابيرا", or_shapira_d:"دورات، رياضة، ثقافة ومكتبة لكل الأعمار. من المتوقع أن ينتقل المركز عند بدء البناء.", or_shapira_i:"رياضة ورقص وفعاليات مشتركة للحيّين.",
-or_cec_t:"المركز التربوي المجتمعي للكبار (CEC)", or_cec_d:"دورات مسائية لمكتبة الحديقة: لغات، حاسوب، تصوير وخياطة. يديره ناشطون من الجاليات.", or_cec_i:"معلمون وطلاب يفتحون طاولة لغات في الحديقة.", or_cec_a:"العنوان والساعات: عبر موقع المكتبة"
+h_orgs:"من يعمل هنا", orT:"قوى موجودة هنا", orVol:"للتطوع", 
+
+or_hagra_t:"المركز الجماهيري هغرا", or_hagra_d:"فنون، ورشات، دورات لغات، عروض وحديقة مجتمعية.", or_hagra_h:"الأحد–الخميس 09:00–21:00",
+
+or_haratzif_t:"هراتسيف – مركز ريادة الأعمال", or_haratzif_d:"مركز بلدي لرواد الأعمال: مساحة عمل مشتركة مجانية، استشارة وورشات.", 
+or_dror_t:"مركز درور",
+or_shapira_t:"المركز الجماهيري شابيرا", or_shapira_d:"دورات، رياضة، ثقافة ومكتبة لكل الأعمار. من المتوقع أن ينتقل المركز عند بدء البناء.", 
+
 });
 Object.assign(I18N.ru,{
-orChk:"Адрес пока не подтверждён",
+
 iwT:"Я хочу…", iwJoin:"Прийти на занятие", iwLang:"Учить язык и учить других", iwMake:"Рисовать на стене", iwStage:"Выступить", iwGive:"Стать волонтёром", iwTalk:"Поговорить с кем-то", iwHelp:"Найти клинику или помощь",
 tabLang:"Языки", lgT:"Язык за язык", lgLead:"Научите соседа своему языку и выучите его язык. Встречаемся за столом в саду.",
 lgTeach:"Я могу научить", lgLearn:"Я хочу учить", lgMatch:"Подходящие соседи", lgTwo:"Подходит обоим", lgTeaches:"Учит", lgWants:"Хочет выучить", lgMeet:"Встретимся за столом", lgSent:"Записано! До встречи за языковым столом",
 lgNone:"Пока никого нет. Приходите к языковому столу знакомиться с соседями.", lgSafe:"Встречи только в саду, рядом с человеком-опорой. Видно только имя или ник, без телефона и адреса.",
 ev_lang_t:"Стол языкового обмена", ev_lang_d:"Сидим вместе: половину времени говорим на одном языке, половину на другом. Опыт не нужен.",
-h_orgs:"Кто здесь работает", orT:"Уже работают здесь", orLead:"Организации и центры, которые уже есть в районе. Нажмите на номер.", orMap:"Схема организаций вокруг сада Левински", orIdea:"Идея для сада", orNote:"Идеи для сада — наше предложение. С организациями они пока не согласованы.", orVol:"Волонтёрство", orBus:"Центральный автовокзал",
-or_lib_d:"Библиотека на 16 языках, занятия для детей и бесплатные уроки иврита и английского по выходным. Около 120 волонтёров.", or_lib_i:"Дом языкового стола и волонтёров.",
-or_hagra_t:"Общинный центр «Ха-Гра»", or_hagra_d:"Искусство, мастер-классы, языковые курсы, спектакли и общинный огород.", or_hagra_i:"Мастер-классы и роспись стены убежища.", or_hagra_h:"Вс–Чт 09:00–21:00",
-or_mesila_i:"Связь с поддержкой и правами вместе с человеком-опорой.",
-or_haratzif_t:"«Ха-Рациф» – центр предпринимательства", or_haratzif_d:"Городской центр: бесплатное рабочее пространство, консультации и семинары.", or_haratzif_i:"Помощь в развитии приложения вместе с молодёжью района.",
-or_dror_t:"Центр «Дрор»", or_dror_d:"Центр для людей без статуса, с клубом для детей и подростков.", or_dror_i:"Послеобеденные занятия для детей и подростков.", or_dror_a:"ул. Голомб, район Шапира",
-or_shapira_t:"Общинный центр «Шапира»", or_shapira_d:"Кружки, спорт, культура и библиотека для всех возрастов. Центр переедет, когда начнётся стройка.", or_shapira_i:"Спорт, танцы и общие события двух районов.",
-or_cec_t:"Образовательный центр для взрослых (CEC)", or_cec_d:"Вечерние курсы библиотеки: языки, компьютер, фото и шитьё. Центром руководят активисты общин.", or_cec_i:"Учителя и ученики открывают языковой стол в саду.", or_cec_a:"Адрес и часы: на сайте библиотеки"
+h_orgs:"Кто здесь работает", orT:"Уже работают здесь", orVol:"Волонтёрство", 
+
+or_hagra_t:"Общинный центр «Ха-Гра»", or_hagra_d:"Искусство, мастер-классы, языковые курсы, спектакли и общинный огород.", or_hagra_h:"Вс–Чт 09:00–21:00",
+
+or_haratzif_t:"«Ха-Рациф» – центр предпринимательства", or_haratzif_d:"Городской центр: бесплатное рабочее пространство, консультации и семинары.", 
+or_dror_t:"Центр «Дрор»",
+or_shapira_t:"Общинный центр «Шапира»", or_shapira_d:"Кружки, спорт, культура и библиотека для всех возрастов. Центр переедет, когда начнётся стройка.", 
+
 });
 Object.assign(I18N.es,{
-orChk:"Dirección aún sin confirmar",
+
 iwT:"Quiero…", iwJoin:"Ir a una actividad", iwLang:"Aprender y enseñar un idioma", iwMake:"Pintar el muro", iwStage:"Actuar", iwGive:"Ser voluntario/a", iwTalk:"Hablar con alguien", iwHelp:"Encontrar una clínica o ayuda",
 tabLang:"Idiomas", lgT:"Idioma por idioma", lgLead:"Enseña tu idioma a un vecino y aprende el suyo. El encuentro es en una mesa del jardín.",
 lgTeach:"Puedo enseñar", lgLearn:"Quiero aprender", lgMatch:"Vecinos compatibles", lgTwo:"Bueno para los dos", lgTeaches:"Enseña", lgWants:"Quiere aprender", lgMeet:"Nos vemos en la mesa", lgSent:"¡Guardado! Nos vemos en la mesa de idiomas",
 lgNone:"Todavía no hay coincidencias. Ven a la mesa de idiomas y conoce a los vecinos.", lgSafe:"Los encuentros son solo en el jardín, cerca de la persona ancla. Solo se ve un apodo, sin teléfono ni dirección.",
 ev_lang_t:"Mesa de intercambio de idiomas", ev_lang_d:"Nos sentamos juntos y hablamos la mitad del tiempo en un idioma y la mitad en otro. No hace falta experiencia.",
-h_orgs:"Quién está aquí", orT:"Ya trabajan aquí", orLead:"Organizaciones y centros activos en el barrio. Toca un número para conocerlos.", orMap:"Mapa esquemático de organizaciones alrededor del jardín Levinsky", orIdea:"Idea para el jardín", orNote:"Las ideas para el jardín son una propuesta nuestra. Todavía no se han acordado con las organizaciones.", orVol:"Voluntariado", orBus:"Estación Central",
-or_lib_d:"Biblioteca en 16 idiomas, actividades para niños y clases gratis de hebreo e inglés los fines de semana. Unos 120 voluntarios.", or_lib_i:"La casa de la mesa de idiomas y de los voluntarios.",
-or_hagra_t:"Centro comunitario HaGra", or_hagra_d:"Arte, talleres, cursos de idiomas, teatro y un huerto comunitario.", or_hagra_i:"Talleres de arte y pintura en el muro del refugio.", or_hagra_h:"Dom–Jue 09:00–21:00",
-or_mesila_i:"Conexión con apoyo y derechos, junto con la persona ancla.",
-or_haratzif_t:"HaRatzif – centro de emprendimiento", or_haratzif_d:"Centro municipal para emprendedores: espacio de trabajo gratis, asesoría y talleres.", or_haratzif_i:"Ayuda para desarrollar la app con jóvenes del barrio.",
-or_dror_t:"Centro Dror", or_dror_d:"Centro para la comunidad sin estatus legal, con un club para niños y jóvenes.", or_dror_i:"Actividades por la tarde para niños y jóvenes.", or_dror_a:"Calle Golomb, barrio Shapira",
-or_shapira_t:"Centro comunitario Shapira", or_shapira_d:"Cursos, deporte, cultura y biblioteca para todas las edades. Se espera que se mude cuando empiece la obra.", or_shapira_i:"Deporte, baile y eventos para los dos barrios.",
-or_cec_t:"Centro educativo comunitario (CEC)", or_cec_d:"Cursos nocturnos de la biblioteca: idiomas, informática, fotografía y costura. Lo dirigen activistas de las comunidades.", or_cec_i:"Profesores y alumnos abren una mesa de idiomas en el jardín.", or_cec_a:"Dirección y horario: en la web de la biblioteca"
+h_orgs:"Quién está aquí", orT:"Ya trabajan aquí", orVol:"Voluntariado", 
+
+or_hagra_t:"Centro comunitario HaGra", or_hagra_d:"Arte, talleres, cursos de idiomas, teatro y un huerto comunitario.", or_hagra_h:"Dom–Jue 09:00–21:00",
+
+or_haratzif_t:"HaRatzif – centro de emprendimiento", or_haratzif_d:"Centro municipal para emprendedores: espacio de trabajo gratis, asesoría y talleres.", 
+or_dror_t:"Centro Dror",
+or_shapira_t:"Centro comunitario Shapira", or_shapira_d:"Cursos, deporte, cultura y biblioteca para todas las edades. Se espera que se mude cuando empiece la obra.", 
+
 });
 Object.assign(I18N.tl,{
-orChk:"Hindi pa kumpirmado ang address",
+
 iwT:"Gusto kong…", iwJoin:"Sumali sa aktibidad", iwLang:"Matuto at magturo ng wika", iwMake:"Magpinta sa pader", iwStage:"Magtanghal", iwGive:"Mag-volunteer", iwTalk:"Makipag-usap", iwHelp:"Maghanap ng klinika o tulong",
 tabLang:"Wika", lgT:"Wika kapalit ng wika", lgLead:"Ituro ang wika mo sa kapitbahay at matuto ng wika nila. Magkikita sa mesa sa hardin.",
 lgTeach:"Kaya kong ituro", lgLearn:"Gusto kong matutunan", lgMatch:"Mga kapitbahay na tugma", lgTwo:"Tugma sa inyong dalawa", lgTeaches:"Nagtuturo ng", lgWants:"Gustong matuto ng", lgMeet:"Magkita sa mesa", lgSent:"Nakatala na! Kita tayo sa mesa ng mga wika",
 lgNone:"Wala pang tugma. Pumunta sa mesa ng mga wika at makipagkilala.", lgSafe:"Sa hardin lang magkikita, malapit sa anchor person. Palayaw lang ang makikita, walang telepono at tirahan.",
 ev_lang_t:"Mesa ng palitan ng wika", ev_lang_d:"Uupo tayo at mag-uusap: kalahating oras sa isang wika, kalahati sa iba. Hindi kailangan ng karanasan.",
-h_orgs:"Sino ang narito", orT:"Kumikilos na rito", orLead:"Mga grupo at sentrong aktibo na sa lugar. Pindutin ang numero para makilala sila.", orMap:"Payak na mapa ng mga organisasyon sa paligid ng Levinsky Garden", orIdea:"Ideya para sa hardin", orNote:"Mungkahi namin ang mga ideya sa hardin. Hindi pa ito napagkasunduan sa mga organisasyon.", orVol:"Mag-volunteer", orBus:"Central Bus Station",
-or_lib_d:"Aklatan sa 16 na wika, aktibidad para sa mga bata, at libreng aralin sa Hebrew at English tuwing weekend. Mga 120 volunteer.", or_lib_i:"Tahanan ng mesa ng mga wika at ng mga volunteer.",
-or_hagra_t:"HaGra Community Center", or_hagra_d:"Sining, workshop, kurso sa wika, palabas at hardin ng komunidad.", or_hagra_i:"Mga workshop sa sining at pagpipinta sa pader ng shelter.", or_hagra_h:"Linggo–Huwebes 09:00–21:00",
-or_mesila_i:"Ugnayan sa suporta at karapatan, kasama ang anchor person.",
-or_haratzif_t:"HaRatzif – sentro ng pagnenegosyo", or_haratzif_d:"Sentro ng lungsod para sa negosyante: libreng lugar para magtrabaho, payo at workshop.", or_haratzif_i:"Tulong sa pagbuo ng app kasama ang kabataan ng lugar.",
-or_dror_t:"Dror Center", or_dror_d:"Sentro para sa komunidad na walang legal na status, may club para sa mga bata at kabataan.", or_dror_i:"Aktibidad sa hapon para sa mga bata at kabataan.", or_dror_a:"Golomb St, Shapira",
-or_shapira_t:"Shapira Community Center", or_shapira_d:"Mga klase, isports, kultura at aklatan para sa lahat ng edad. Inaasahang lilipat kapag nagsimula ang konstruksiyon.", or_shapira_i:"Isports, sayaw at mga event para sa dalawang komunidad.",
-or_cec_t:"Community Education Center (CEC)", or_cec_d:"Mga kurso sa gabi ng Garden Library: wika, computer, potograpiya at pananahi. Pinamumunuan ng mga aktibista mula sa mga komunidad.", or_cec_i:"Magbubukas ang mga guro at mag-aaral ng mesa ng wika sa hardin.", or_cec_a:"Address at oras: sa website ng aklatan"
+h_orgs:"Sino ang narito", orT:"Kumikilos na rito", orVol:"Mag-volunteer", 
+
+or_hagra_t:"HaGra Community Center", or_hagra_d:"Sining, workshop, kurso sa wika, palabas at hardin ng komunidad.", or_hagra_h:"Linggo–Huwebes 09:00–21:00",
+
+or_haratzif_t:"HaRatzif – sentro ng pagnenegosyo", or_haratzif_d:"Sentro ng lungsod para sa negosyante: libreng lugar para magtrabaho, payo at workshop.", 
+or_dror_t:"Dror Center",
+or_shapira_t:"Shapira Community Center", or_shapira_d:"Mga klase, isports, kultura at aklatan para sa lahat ng edad. Inaasahang lilipat kapag nagsimula ang konstruksiyon.", 
+
 });
 Object.assign(I18N.th,{
-orChk:"ยังไม่ได้ยืนยันที่อยู่",
+
 iwT:"ฉันอยาก…", iwJoin:"ร่วมกิจกรรม", iwLang:"เรียนและสอนภาษา", iwMake:"วาดภาพบนกำแพง", iwStage:"ขึ้นแสดง", iwGive:"เป็นอาสาสมัคร", iwTalk:"คุยกับใครสักคน", iwHelp:"หาคลินิกหรือความช่วยเหลือ",
 tabLang:"ภาษา", lgT:"แลกเปลี่ยนภาษา", lgLead:"สอนภาษาของคุณให้เพื่อนบ้าน และเรียนภาษาของเขา พบกันที่โต๊ะในสวน",
 lgTeach:"ฉันสอนได้", lgLearn:"ฉันอยากเรียน", lgMatch:"เพื่อนบ้านที่ตรงกับคุณ", lgTwo:"ตรงกันทั้งสองฝ่าย", lgTeaches:"สอน", lgWants:"อยากเรียน", lgMeet:"พบกันที่โต๊ะ", lgSent:"บันทึกแล้ว! พบกันที่โต๊ะภาษา",
 lgNone:"ยังไม่มีคนที่ตรงกัน มาที่โต๊ะภาษาเพื่อรู้จักเพื่อนบ้านได้", lgSafe:"พบกันในสวนเท่านั้น ใกล้ผู้ประสานหลัก เห็นเฉพาะชื่อเล่น ไม่มีเบอร์โทรหรือที่อยู่",
 ev_lang_t:"โต๊ะแลกเปลี่ยนภาษา", ev_lang_d:"นั่งคุยกัน ครึ่งเวลาใช้ภาษาหนึ่ง อีกครึ่งใช้อีกภาษาหนึ่ง ไม่ต้องมีพื้นฐาน",
-h_orgs:"ใครทำงานที่นี่", orT:"มีอยู่แล้วที่นี่", orLead:"องค์กรและศูนย์ที่ทำงานในย่านนี้อยู่แล้ว แตะหมายเลขเพื่อทำความรู้จัก", orMap:"แผนผังองค์กรรอบสวนเลวินสกี", orIdea:"ไอเดียสำหรับสวน", orNote:"ไอเดียสำหรับสวนเป็นข้อเสนอของเรา ยังไม่ได้ตกลงกับองค์กรต่าง ๆ", orVol:"อาสาสมัคร", orBus:"สถานีขนส่งกลาง",
-or_lib_d:"ห้องสมุด 16 ภาษา กิจกรรมเด็ก และเรียนภาษาฮีบรูกับอังกฤษฟรีช่วงสุดสัปดาห์ มีอาสาสมัครราว 120 คน", or_lib_i:"บ้านของโต๊ะภาษาและอาสาสมัคร",
-or_hagra_t:"ศูนย์ชุมชนฮากรา", or_hagra_d:"ศิลปะ เวิร์กช็อป คอร์สภาษา การแสดง และสวนชุมชน", or_hagra_i:"เวิร์กช็อปศิลปะและวาดภาพบนกำแพงหลุมหลบภัย", or_hagra_h:"อา.–พฤ. 09:00–21:00",
-or_mesila_i:"เชื่อมต่อกับการช่วยเหลือและสิทธิ ร่วมกับผู้ประสานหลัก",
-or_haratzif_t:"ฮาราตซิฟ – ศูนย์ผู้ประกอบการ", or_haratzif_d:"ศูนย์ของเมืองสำหรับผู้ประกอบการ มีที่ทำงานร่วมฟรี คำปรึกษา และเวิร์กช็อป", or_haratzif_i:"ช่วยพัฒนาแอปร่วมกับเยาวชนในย่าน",
-or_dror_t:"ศูนย์ดรอร์", or_dror_d:"ศูนย์สำหรับผู้ที่ไม่มีสถานะทางกฎหมาย มีคลับสำหรับเด็กและเยาวชน", or_dror_i:"กิจกรรมช่วงบ่ายสำหรับเด็กและเยาวชน", or_dror_a:"ถนนโกลอมบ์ ย่านชาปิรา",
-or_shapira_t:"ศูนย์ชุมชนชาปิรา", or_shapira_d:"ชั้นเรียน กีฬา วัฒนธรรม และห้องสมุดสำหรับทุกวัย คาดว่าจะย้ายที่เมื่อเริ่มก่อสร้าง", or_shapira_i:"กีฬา เต้นรำ และงานร่วมกันของสองย่าน",
-or_cec_t:"ศูนย์การศึกษาชุมชน (CEC)", or_cec_d:"คอร์สภาคค่ำของห้องสมุด ภาษา คอมพิวเตอร์ ถ่ายภาพ และตัดเย็บ นำโดยนักกิจกรรมจากชุมชน", or_cec_i:"ครูและนักเรียนเปิดโต๊ะภาษาในสวน", or_cec_a:"ที่อยู่และเวลา: ดูที่เว็บไซต์ห้องสมุด"
+h_orgs:"ใครทำงานที่นี่", orT:"มีอยู่แล้วที่นี่", orVol:"อาสาสมัคร", 
+
+or_hagra_t:"ศูนย์ชุมชนฮากรา", or_hagra_d:"ศิลปะ เวิร์กช็อป คอร์สภาษา การแสดง และสวนชุมชน", or_hagra_h:"อา.–พฤ. 09:00–21:00",
+
+or_haratzif_t:"ฮาราตซิฟ – ศูนย์ผู้ประกอบการ", or_haratzif_d:"ศูนย์ของเมืองสำหรับผู้ประกอบการ มีที่ทำงานร่วมฟรี คำปรึกษา และเวิร์กช็อป", 
+or_dror_t:"ศูนย์ดรอร์",
+or_shapira_t:"ศูนย์ชุมชนชาปิรา", or_shapira_d:"ชั้นเรียน กีฬา วัฒนธรรม และห้องสมุดสำหรับทุกวัย คาดว่าจะย้ายที่เมื่อเริ่มก่อสร้าง", 
+
 });
 Object.assign(I18N.hi,{
-orChk:"पता अभी पक्का नहीं है",
+
 iwT:"मैं चाहता/चाहती हूँ…", iwJoin:"गतिविधि में शामिल होना", iwLang:"भाषा सीखना और सिखाना", iwMake:"दीवार पर चित्र बनाना", iwStage:"मंच पर आना", iwGive:"स्वयंसेवा करना", iwTalk:"किसी से बात करना", iwHelp:"क्लिनिक या मदद ढूँढना",
 tabLang:"भाषाएँ", lgT:"भाषा के बदले भाषा", lgLead:"पड़ोसी को अपनी भाषा सिखाएँ और उनकी भाषा सीखें। बगीचे की मेज़ पर मिलते हैं।",
 lgTeach:"मैं सिखा सकता/सकती हूँ", lgLearn:"मैं सीखना चाहता/चाहती हूँ", lgMatch:"आपके लिए सही पड़ोसी", lgTwo:"दोनों के लिए सही", lgTeaches:"सिखाते हैं", lgWants:"सीखना चाहते हैं", lgMeet:"मेज़ पर मिलें", lgSent:"दर्ज हो गया! भाषा की मेज़ पर मिलते हैं",
 lgNone:"अभी कोई मेल नहीं है। भाषा की मेज़ पर आएँ और पड़ोसियों से मिलें।", lgSafe:"मुलाकात केवल बगीचे में, एंकर व्यक्ति के पास। केवल उपनाम दिखता है, फ़ोन या पता नहीं।",
 ev_lang_t:"भाषा आदान-प्रदान की मेज़", ev_lang_d:"साथ बैठकर आधा समय एक भाषा में और आधा समय दूसरी भाषा में बात करते हैं। अनुभव ज़रूरी नहीं।",
-h_orgs:"यहाँ कौन है", orT:"जो पहले से यहाँ हैं", orLead:"मोहल्ले में पहले से काम कर रहे संगठन और केंद्र। जानने के लिए नंबर दबाएँ।", orMap:"लेविंस्की गार्डन के आसपास के संगठनों का सरल नक्शा", orIdea:"बगीचे के लिए विचार", orNote:"बगीचे के विचार हमारा प्रस्ताव हैं। संगठनों के साथ अभी सहमति नहीं हुई है।", orVol:"स्वयंसेवा", orBus:"केंद्रीय बस स्टेशन",
-or_lib_d:"16 भाषाओं की लाइब्रेरी, बच्चों की गतिविधियाँ, और सप्ताहांत में हिब्रू व अंग्रेज़ी की मुफ़्त कक्षाएँ। लगभग 120 स्वयंसेवक।", or_lib_i:"भाषा की मेज़ और स्वयंसेवकों का घर।",
-or_hagra_t:"हाग्रा सामुदायिक केंद्र", or_hagra_d:"कला, कार्यशालाएँ, भाषा कोर्स, नाटक और सामुदायिक बगीचा।", or_hagra_i:"कला कार्यशालाएँ और शेल्टर की दीवार पर चित्रकारी।", or_hagra_h:"रवि–गुरु 09:00–21:00",
-or_mesila_i:"एंकर व्यक्ति के साथ सहायता और अधिकारों से जुड़ाव।",
-or_haratzif_t:"हारात्सिफ़ – उद्यमिता केंद्र", or_haratzif_d:"शहर का उद्यमिता केंद्र: मुफ़्त साझा कार्यस्थल, सलाह और कार्यशालाएँ।", or_haratzif_i:"मोहल्ले के युवाओं के साथ ऐप बनाने में मदद।",
-or_dror_t:"ड्रोर केंद्र", or_dror_d:"बिना कानूनी दर्जे वाले समुदाय का केंद्र, बच्चों और किशोरों के क्लब के साथ।", or_dror_i:"बच्चों और किशोरों के लिए दोपहर की गतिविधियाँ।", or_dror_a:"गोलोम्ब स्ट्रीट, शापिरा",
-or_shapira_t:"शापिरा सामुदायिक केंद्र", or_shapira_d:"हर उम्र के लिए कक्षाएँ, खेल, संस्कृति और लाइब्रेरी। निर्माण शुरू होने पर केंद्र के स्थान बदलने की उम्मीद है।", or_shapira_i:"दोनों मोहल्लों के लिए खेल, नृत्य और साझा कार्यक्रम।",
-or_cec_t:"सामुदायिक शिक्षा केंद्र (CEC)", or_cec_d:"लाइब्रेरी के शाम के कोर्स: भाषाएँ, कंप्यूटर, फ़ोटोग्राफ़ी और सिलाई। समुदायों के कार्यकर्ता इसे चलाते हैं।", or_cec_i:"शिक्षक और छात्र बगीचे में भाषा की मेज़ लगाते हैं।", or_cec_a:"पता और समय: लाइब्रेरी की वेबसाइट पर"
+h_orgs:"यहाँ कौन है", orT:"जो पहले से यहाँ हैं", orVol:"स्वयंसेवा", 
+
+or_hagra_t:"हाग्रा सामुदायिक केंद्र", or_hagra_d:"कला, कार्यशालाएँ, भाषा कोर्स, नाटक और सामुदायिक बगीचा।", or_hagra_h:"रवि–गुरु 09:00–21:00",
+
+or_haratzif_t:"हारात्सिफ़ – उद्यमिता केंद्र", or_haratzif_d:"शहर का उद्यमिता केंद्र: मुफ़्त साझा कार्यस्थल, सलाह और कार्यशालाएँ।", 
+or_dror_t:"ड्रोर केंद्र",
+or_shapira_t:"शापिरा सामुदायिक केंद्र", or_shapira_d:"हर उम्र के लिए कक्षाएँ, खेल, संस्कृति और लाइब्रेरी। निर्माण शुरू होने पर केंद्र के स्थान बदलने की उम्मीद है।", 
+
 });
 Object.assign(I18N.am,{
-orChk:"አድራሻው ገና አልተረጋገጠም",
+
 iwT:"የምፈልገው…", iwJoin:"በእንቅስቃሴ መሳተፍ", iwLang:"ቋንቋ መማር እና ማስተማር", iwMake:"ግድግዳ ላይ መሳል", iwStage:"መድረክ ላይ መቅረብ", iwGive:"በጎ ፈቃደኛ መሆን", iwTalk:"ከሰው ጋር ማውራት", iwHelp:"ክሊኒክ ወይም እርዳታ ማግኘት",
 tabLang:"ቋንቋዎች", lgT:"ቋንቋ በቋንቋ", lgLead:"ለጎረቤት ቋንቋዎን ያስተምሩ፣ የእነሱንም ይማሩ። በአትክልቱ ስፍራ ባለው ጠረጴዛ እንገናኛለን።",
 lgTeach:"ማስተማር እችላለሁ", lgLearn:"መማር እፈልጋለሁ", lgMatch:"ለእርስዎ የሚስማሙ ጎረቤቶች", lgTwo:"ለሁለቱም የሚስማማ", lgTeaches:"ያስተምራሉ", lgWants:"መማር ይፈልጋሉ", lgMeet:"በጠረጴዛው እንገናኝ", lgSent:"ተመዝግቧል! በቋንቋ ጠረጴዛው እንገናኝ",
 lgNone:"እስካሁን የሚስማማ የለም። ወደ ቋንቋ ጠረጴዛው መጥተው ጎረቤቶችን ይተዋወቁ።", lgSafe:"የምንገናኘው በአትክልቱ ስፍራ ብቻ፣ ከመልህቅ ሰው አጠገብ ነው። የሚታየው ቅጽል ስም ብቻ ነው፣ ስልክና አድራሻ አይታይም።",
 ev_lang_t:"የቋንቋ ልውውጥ ጠረጴዛ", ev_lang_d:"አብረን ተቀምጠን ግማሹን ጊዜ በአንድ ቋንቋ፣ ግማሹን በሌላ ቋንቋ እናወራለን። ልምድ አያስፈልግም።",
-h_orgs:"እዚህ ማን አለ", orT:"አሁንም እዚህ ያሉ", orLead:"በሰፈሩ ውስጥ የሚሠሩ ድርጅቶችና ማዕከላት። ለማወቅ ቁጥር ይጫኑ።", orMap:"በሌቪንስኪ የአትክልት ስፍራ ዙሪያ ያሉ ድርጅቶች ንድፍ ካርታ", orIdea:"ለአትክልቱ ስፍራ ሐሳብ", orNote:"እነዚህ ሐሳቦች የእኛ ሐሳብ ናቸው። ከድርጅቶቹ ጋር ገና ስምምነት አልተደረገም።", orVol:"በጎ ፈቃድ", orBus:"ማዕከላዊ አውቶቡስ ጣቢያ",
-or_lib_d:"በ16 ቋንቋዎች ቤተ መጻሕፍት፣ ለልጆች እንቅስቃሴዎች፣ ቅዳሜና እሁድ ነፃ የዕብራይስጥና የእንግሊዝኛ ትምህርት። 120 ገደማ በጎ ፈቃደኞች።", or_lib_i:"የቋንቋ ጠረጴዛውና የበጎ ፈቃደኞች ቤት።",
-or_hagra_t:"ሃግራ የማህበረሰብ ማዕከል", or_hagra_d:"ሥነ ጥበብ፣ ወርክሾፖች፣ የቋንቋ ኮርሶች፣ ትርኢቶችና የማህበረሰብ አትክልት።", or_hagra_i:"የሥነ ጥበብ ወርክሾፖችና በመጠለያው ግድግዳ ላይ ሥዕል።", or_hagra_h:"እሑድ–ሐሙስ 09:00–21:00",
-or_mesila_i:"ከመልህቅ ሰው ጋር ወደ ድጋፍና መብቶች ማገናኘት።",
-or_haratzif_t:"ሃራጺፍ – የሥራ ፈጠራ ማዕከል", or_haratzif_d:"የከተማው የሥራ ፈጠራ ማዕከል፦ ነፃ የጋራ የሥራ ቦታ፣ ምክርና ወርክሾፖች።", or_haratzif_i:"ከሰፈሩ ወጣቶች ጋር መተግበሪያውን ለማሳደግ እገዛ።",
-or_dror_t:"ድሮር ማዕከል", or_dror_d:"ሕጋዊ ፈቃድ ለሌላቸው ማህበረሰቦች ማዕከል፣ ከልጆችና ወጣቶች ክበብ ጋር።", or_dror_i:"ከሰዓት በኋላ ለልጆችና ወጣቶች እንቅስቃሴዎች።", or_dror_a:"ጎሎምብ መንገድ፣ ሻፒራ ሰፈር",
-or_shapira_t:"ሻፒራ የማህበረሰብ ማዕከል", or_shapira_d:"ለሁሉም ዕድሜ ትምህርቶች፣ ስፖርት፣ ባህልና ቤተ መጻሕፍት። ግንባታ ሲጀመር ማዕከሉ ቦታ እንደሚቀይር ይጠበቃል።", or_shapira_i:"ለሁለቱ ሰፈሮች የጋራ ስፖርት፣ ዳንስና ዝግጅቶች።",
-or_cec_t:"የማህበረሰብ ትምህርት ማዕከል (CEC)", or_cec_d:"የቤተ መጻሕፍቱ የማታ ኮርሶች፦ ቋንቋ፣ ኮምፒውተር፣ ፎቶግራፍና ልብስ ስፌት። ከማህበረሰቦቹ የመጡ አክቲቪስቶች ይመሩታል።", or_cec_i:"መምህራንና ተማሪዎች በአትክልቱ ስፍራ የቋንቋ ጠረጴዛ ይከፍታሉ።", or_cec_a:"አድራሻና ሰዓት፦ በቤተ መጻሕፍቱ ድረ ገጽ"
+h_orgs:"እዚህ ማን አለ", orT:"አሁንም እዚህ ያሉ", orVol:"በጎ ፈቃድ", 
+
+or_hagra_t:"ሃግራ የማህበረሰብ ማዕከል", or_hagra_d:"ሥነ ጥበብ፣ ወርክሾፖች፣ የቋንቋ ኮርሶች፣ ትርኢቶችና የማህበረሰብ አትክልት።", or_hagra_h:"እሑድ–ሐሙስ 09:00–21:00",
+
+or_haratzif_t:"ሃራጺፍ – የሥራ ፈጠራ ማዕከል", or_haratzif_d:"የከተማው የሥራ ፈጠራ ማዕከል፦ ነፃ የጋራ የሥራ ቦታ፣ ምክርና ወርክሾፖች።", 
+or_dror_t:"ድሮር ማዕከል",
+or_shapira_t:"ሻፒራ የማህበረሰብ ማዕከል", or_shapira_d:"ለሁሉም ዕድሜ ትምህርቶች፣ ስፖርት፣ ባህልና ቤተ መጻሕፍት። ግንባታ ሲጀመር ማዕከሉ ቦታ እንደሚቀይር ይጠበቃል።", 
+
 });
 Object.assign(I18N.ti,{
-orChk:"ኣድራሻ ገና ኣይተረጋገጸን",
+
 iwT:"ዝደልዮ…", iwJoin:"ኣብ ንጥፈት ክሳተፍ", iwLang:"ቋንቋ ክመሃርን ክምህርን", iwMake:"ኣብ መንደቕ ክስእል", iwStage:"ኣብ መድረኽ ክቐርብ", iwGive:"ወለንተኛ ክኸውን", iwTalk:"ምስ ሰብ ክዛረብ", iwHelp:"ክሊኒክ ወይ ሓገዝ ክረክብ",
 tabLang:"ቋንቋታት", lgT:"ቋንቋ ብቋንቋ", lgLead:"ንጎረቤትካ ቋንቋኻ ምሃር፣ ቋንቋኦም ድማ ተማሃር። ኣብ ጀርዲን ኣብ ዘሎ ጣውላ ንራኸብ።",
 lgTeach:"ክምህር እኽእል", lgLearn:"ክመሃር እደሊ", lgMatch:"ንዓኻ ዝሰማምዑ ጎረባብቲ", lgTwo:"ንክልቴኹም ዝሰማማዕ", lgTeaches:"ይምህሩ", lgWants:"ክመሃሩ ይደልዩ", lgMeet:"ኣብ ጣውላ ንራኸብ", lgSent:"ተመዝጊቡ! ኣብ ጣውላ ቋንቋታት ንራኸብ",
 lgNone:"ክሳብ ሕጂ ዝሰማማዕ የለን። ናብ ጣውላ ቋንቋታት መጺእካ ምስ ጎረባብቲ ተፋለጥ።", lgSafe:"ኣብ ጀርዲን ጥራይ ኢና ንራኸብ፣ ኣብ ጎኒ መልሕቕ ሰብ። ዝረአ ሳጓ ጥራይ እዩ፣ ቴሌፎንን ኣድራሻን ኣይረአን።",
 ev_lang_t:"ጣውላ ምልውዋጥ ቋንቋታት", ev_lang_d:"ብሓባር ኮፍ ኢልና ፍርቂ ግዜ ብሓደ ቋንቋ፣ ፍርቂ ድማ ብኻልእ ቋንቋ ንዛረብ። ልምዲ ኣየድልን።",
-h_orgs:"መን ኣሎ ኣብዚ", orT:"ድሮ ኣብዚ ዘለዉ", orLead:"ኣብቲ ገዛውቲ ዝሰርሑ ዘለዉ ማሕበራትን ማእከላትን። ንምፍላጥ ቁጽሪ ጠውቕ።", orMap:"ንድፊ ካርታ ማሕበራት ኣብ ዙርያ ጀርዲን ሌቪንስኪ", orIdea:"ሓሳብ ንጀርዲን", orNote:"እቶም ሓሳባት ናትና እማመ እዮም። ምስ ማሕበራት ገና ስምምዕ ኣይተገብረን።", orVol:"ወለንታ", orBus:"ማእከላይ መዕረፊ ኣውቶቡስ",
-or_lib_d:"ቤተ መጻሕፍቲ ብ16 ቋንቋታት፣ ንጥፈታት ቆልዑ፣ ኣብ ቀዳመ ሰንበት ድማ ናጻ ትምህርቲ ዕብራይስጥን እንግሊዝኛን። ኣስታት 120 ወለንተኛታት።", or_lib_i:"ቤት ጣውላ ቋንቋታትን ወለንተኛታትን።",
-or_hagra_t:"ማእከል ማሕበረሰብ ሃግራ", or_hagra_d:"ስነ ጥበብ፣ ዎርክሾፓት፣ ኮርስ ቋንቋ፣ ምርኢታትን ጀርዲን ማሕበረሰብን።", or_hagra_i:"ዎርክሾፕ ስነ ጥበብን ስእሊ ኣብ መንደቕ መዕቆቢን።", or_hagra_h:"ሰንበት–ሓሙስ 09:00–21:00",
-or_mesila_i:"ምስ መልሕቕ ሰብ ናብ ደገፍን መሰላትን ምትእስሳር።",
-or_haratzif_t:"ሃራጺፍ – ማእከል ስራሕ ፈጠራ", or_haratzif_d:"ናይ ከተማ ማእከል ስራሕ ፈጠራ፦ ናጻ ናይ ሓባር ቦታ ስራሕ፣ ምኽርን ዎርክሾፕን።", or_haratzif_i:"ምስ መንእሰያት እቲ ገዛውቲ ነቲ መተግበሪ ንምምዕባል ሓገዝ።",
-or_dror_t:"ማእከል ድሮር", or_dror_d:"ማእከል ንሕጋዊ ፍቓድ ዘይብሎም ማሕበረሰባት፣ ምስ ክለብ ቆልዑን መንእሰያትን።", or_dror_i:"ድሕሪ ቀትሪ ንጥፈታት ንቆልዑን መንእሰያትን።", or_dror_a:"ጎደና ጎሎምብ፣ ሻፒራ",
-or_shapira_t:"ማእከል ማሕበረሰብ ሻፒራ", or_shapira_d:"ንኹሉ ዕድመ ትምህርትታት፣ ስፖርት፣ ባህልን ቤተ መጻሕፍትን። ህንጻ ምስ ጀመረ ቦታ ክቕይር ትጽቢት ኣሎ።", or_shapira_i:"ስፖርት፣ ሳዕሳዒትን ናይ ሓባር ዝግጅታትን ንክልቲኡ ገዛውቲ።",
-or_cec_t:"ማእከል ትምህርቲ ማሕበረሰብ (CEC)", or_cec_d:"ናይ ምሸት ኮርሳት ቤተ መጻሕፍቲ፦ ቋንቋ፣ ኮምፒተር፣ ስእልን ስፌትን። ንጡፋት ካብ ማሕበረሰባት ይመርሕዎ።", or_cec_i:"መምህራንን ተማሃሮን ኣብ ጀርዲን ጣውላ ቋንቋታት ይኸፍቱ።", or_cec_a:"ኣድራሻን ሰዓታትን፦ ብመርበብ ቤተ መጻሕፍቲ"
+h_orgs:"መን ኣሎ ኣብዚ", orT:"ድሮ ኣብዚ ዘለዉ", orVol:"ወለንታ", 
+
+or_hagra_t:"ማእከል ማሕበረሰብ ሃግራ", or_hagra_d:"ስነ ጥበብ፣ ዎርክሾፓት፣ ኮርስ ቋንቋ፣ ምርኢታትን ጀርዲን ማሕበረሰብን።", or_hagra_h:"ሰንበት–ሓሙስ 09:00–21:00",
+
+or_haratzif_t:"ሃራጺፍ – ማእከል ስራሕ ፈጠራ", or_haratzif_d:"ናይ ከተማ ማእከል ስራሕ ፈጠራ፦ ናጻ ናይ ሓባር ቦታ ስራሕ፣ ምኽርን ዎርክሾፕን።", 
+or_dror_t:"ማእከል ድሮር",
+or_shapira_t:"ማእከል ማሕበረሰብ ሻፒራ", or_shapira_d:"ንኹሉ ዕድመ ትምህርትታት፣ ስፖርት፣ ባህልን ቤተ መጻሕፍትን። ህንጻ ምስ ጀመረ ቦታ ክቕይር ትጽቢት ኣሎ።", 
+
 });
+
+/* ----- דמויות העוגן (ap*), אירועים חדשים (ev_*) וניסוחים שפונים ישירות לתושבים ----- */
+Object.assign(I18N.he,{
+orMap:"מפת הארגונים סביב גינת לוינסקי",
+orDo:"מה אפשר לעשות כאן",
+sv_mesila_d:"לקבל עזרה, מידע והכוונה לזכויות, לך ולמשפחה שלך. אפשר לפנות גם בלי תעודת זהות ישראלית.",
+orAsk:"לפרטים: מסיל״ה",
+orMail:"אימייל",
+ev_jam_t:"ערב שירים מהבית",
+ev_jam_d:"כל אחד מביא שיר מהבית, ומנגנים יחד. יש גיטרה, תופים ומיקרופון.",
+ev_graff_t:"סדנת גרפיטי",
+ev_graff_d:"מציירים על לוחות עם אמן רחוב. הספריי והכפפות עלינו.",
+ev_genna_t:"חג המולד האתיופי והאריתראי",
+ev_genna_d:"שירים, קפה ולחם חג. כולם מוזמנים לחגוג יחד.",
+apT:"דמויות העוגן",
+apLead:"אנשים מהשכונה שנמצאים בגינה ומכירים את כולם. אפשר לשאול, לבקש עזרה או סתם לדבר.",
+apNow:"בגינה עכשיו",
+apNext:"המשמרת הבאה",
+apN2:"דניאל",
+apN3:"גרייס",
+ap1D:"מכירה כאן את כולם. עוזרת למצוא רופא, ארגון או פעילות.",
+ap2D:"עוזר למלא טפסים ולהתכונן לפגישה במשרד או במרפאה.",
+ap3D:"מארגנת פעילות למשפחות ומחברת אנשים לקבוצות.",
+apBook:"לקבוע פגישה",
+apWho:"עם מי?",
+apDay:"באיזה יום?",
+apHour:"באיזו שעה?",
+apSend:"לקבוע",
+apDone:"הפגישה נקבעה",
+apPlace:"הספסל ליד הספרייה",
+apCancel:"לבטל את הפגישה",
+apCanceled:"הפגישה בוטלה",
+apPick:"בוחרים יום ושעה",
+apUrgT:"צריך לדבר עכשיו?",
+writeAnon:"לכתוב הודעה בלי שם",
+anonSent:"ההודעה נשלחה. אפשר לבוא לדבר על זה בגינה."
+});
+Object.assign(I18N.en,{
+orMap:"Map of organizations around Levinsky Garden",
+orDo:"What you can do here",
+sv_mesila_d:"Get help, information and guidance on your rights, for you and your family. You can come without an Israeli ID.",
+orAsk:"Details: Mesila",
+orMail:"Email",
+ev_jam_t:"Songs-from-home night",
+ev_jam_d:"Everyone brings a song from home and we play together. There is a guitar, drums and a microphone.",
+ev_graff_t:"Graffiti workshop",
+ev_graff_d:"Paint on boards with a street artist. Spray paint and gloves are on us.",
+ev_genna_t:"Ethiopian and Eritrean Christmas",
+ev_genna_d:"Songs, coffee and holiday bread. Everyone is invited to celebrate together.",
+apT:"Anchor people",
+apLead:"People from the neighborhood who are in the garden and know everyone. Ask a question, get help, or just talk.",
+apNow:"In the garden now",
+apNext:"Next shift",
+apN2:"Daniel",
+apN3:"Grace",
+ap1D:"Knows everyone here. Helps you find a doctor, an organization or an activity.",
+ap2D:"Helps with forms and with preparing for a meeting at an office or clinic.",
+ap3D:"Organizes family activities and connects people to groups.",
+apBook:"Book a meeting",
+apWho:"With whom?",
+apDay:"Which day?",
+apHour:"What time?",
+apSend:"Book",
+apDone:"Your meeting is booked",
+apPlace:"The bench by the library",
+apCancel:"Cancel the meeting",
+apCanceled:"Meeting cancelled",
+apPick:"Choose a day and time",
+apUrgT:"Need to talk now?",
+writeAnon:"Write a message without a name",
+anonSent:"Message sent. You can come and talk about it in the garden."
+});
+Object.assign(I18N.ar,{
+orMap:"خريطة المؤسسات حول حديقة ليفينسكي",
+orDo:"ماذا يمكن أن تفعل هنا",
+sv_mesila_d:"مساعدة ومعلومات وإرشاد حول الحقوق، لك ولعائلتك. يمكن التوجه أيضًا بدون هوية إسرائيلية.",
+orAsk:"للتفاصيل: مسيلا",
+orMail:"بريد إلكتروني",
+ev_jam_t:"أمسية أغانٍ من البيت",
+ev_jam_d:"كل شخص يحضر أغنية من بيته ونعزف معًا. يوجد جيتار وطبول وميكروفون.",
+ev_graff_t:"ورشة غرافيتي",
+ev_graff_d:"نرسم على ألواح مع فنان شارع. الألوان والقفازات علينا.",
+ev_genna_t:"عيد الميلاد الإثيوبي والإريتري",
+ev_genna_d:"أغانٍ وقهوة وخبز العيد. الجميع مدعوون للاحتفال معًا.",
+apT:"شخصيات المرساة",
+apLead:"أشخاص من الحي موجودون في الحديقة ويعرفون الجميع. يمكن السؤال أو طلب المساعدة أو مجرد الحديث.",
+apNow:"في الحديقة الآن",
+apNext:"المناوبة القادمة",
+apN2:"دانيال",
+apN3:"غريس",
+ap1D:"تعرف الجميع هنا. تساعد في إيجاد طبيب أو مؤسسة أو نشاط.",
+ap2D:"يساعد في تعبئة الاستمارات والتحضير لموعد في مكتب أو عيادة.",
+ap3D:"تنظم أنشطة للعائلات وتربط الناس بالمجموعات.",
+apBook:"تحديد موعد",
+apWho:"مع من؟",
+apDay:"في أي يوم؟",
+apHour:"في أي ساعة؟",
+apSend:"تحديد",
+apDone:"تم تحديد الموعد",
+apPlace:"المقعد بجانب المكتبة",
+apCancel:"إلغاء الموعد",
+apCanceled:"تم إلغاء الموعد",
+apPick:"اختر يومًا وساعة",
+apUrgT:"تحتاج إلى الحديث الآن؟",
+writeAnon:"كتابة رسالة بدون اسم",
+anonSent:"تم إرسال الرسالة. يمكنك أن تأتي للحديث عنها في الحديقة."
+});
+Object.assign(I18N.ru,{
+orMap:"Карта организаций вокруг сада Левински",
+orDo:"Что здесь можно делать",
+sv_mesila_d:"Получить помощь, информацию и советы о правах для вас и вашей семьи. Можно прийти и без израильского удостоверения.",
+orAsk:"Подробности: «Месила»",
+orMail:"Эл. почта",
+ev_jam_t:"Вечер песен из дома",
+ev_jam_d:"Каждый приносит песню из дома, и мы играем вместе. Есть гитара, барабаны и микрофон.",
+ev_graff_t:"Мастерская граффити",
+ev_graff_d:"Рисуем на щитах с уличным художником. Краски и перчатки — от нас.",
+ev_genna_t:"Эфиопское и эритрейское Рождество",
+ev_genna_d:"Песни, кофе и праздничный хлеб. Приглашаем всех праздновать вместе.",
+apT:"Люди-опоры",
+apLead:"Люди из района, которые бывают в саду и всех знают. Можно спросить, попросить помощи или просто поговорить.",
+apNow:"Сейчас в саду",
+apNext:"Следующая смена",
+apN2:"Даниэль",
+apN3:"Грейс",
+ap1D:"Знает здесь всех. Помогает найти врача, организацию или занятие.",
+ap2D:"Помогает заполнить бланки и подготовиться к встрече в учреждении или клинике.",
+ap3D:"Проводит занятия для семей и знакомит людей с группами.",
+apBook:"Записаться на встречу",
+apWho:"С кем?",
+apDay:"В какой день?",
+apHour:"В какое время?",
+apSend:"Записаться",
+apDone:"Встреча назначена",
+apPlace:"Скамейка у библиотеки",
+apCancel:"Отменить встречу",
+apCanceled:"Встреча отменена",
+apPick:"Выберите день и время",
+apUrgT:"Нужно поговорить сейчас?",
+writeAnon:"Написать без имени",
+anonSent:"Сообщение отправлено. Можно прийти в сад и поговорить об этом."
+});
+Object.assign(I18N.es,{
+orMap:"Mapa de organizaciones alrededor del jardín Levinsky",
+orDo:"Qué puedes hacer aquí",
+sv_mesila_d:"Recibir ayuda, información y orientación sobre derechos, para ti y tu familia. Puedes ir también sin documento israelí.",
+orAsk:"Información: Mesila",
+orMail:"Correo",
+ev_jam_t:"Noche de canciones de casa",
+ev_jam_d:"Cada persona trae una canción de su casa y tocamos juntos. Hay guitarra, tambores y micrófono.",
+ev_graff_t:"Taller de grafiti",
+ev_graff_d:"Pintamos en paneles con un artista callejero. Los aerosoles y guantes los ponemos nosotros.",
+ev_genna_t:"Navidad etíope y eritrea",
+ev_genna_d:"Canciones, café y pan de fiesta. Todos están invitados a celebrar juntos.",
+apT:"Personas ancla",
+apLead:"Gente del barrio que está en el jardín y conoce a todos. Puedes preguntar, pedir ayuda o simplemente hablar.",
+apNow:"Ahora en el jardín",
+apNext:"Próximo turno",
+apN2:"Daniel",
+apN3:"Grace",
+ap1D:"Conoce a todos aquí. Ayuda a encontrar un médico, una organización o una actividad.",
+ap2D:"Ayuda a rellenar formularios y a preparar una cita en una oficina o clínica.",
+ap3D:"Organiza actividades para familias y conecta a la gente con grupos.",
+apBook:"Reservar un encuentro",
+apWho:"¿Con quién?",
+apDay:"¿Qué día?",
+apHour:"¿A qué hora?",
+apSend:"Reservar",
+apDone:"Tu encuentro está reservado",
+apPlace:"El banco junto a la biblioteca",
+apCancel:"Cancelar el encuentro",
+apCanceled:"Encuentro cancelado",
+apPick:"Elige un día y una hora",
+apUrgT:"¿Necesitas hablar ahora?",
+writeAnon:"Escribir un mensaje sin nombre",
+anonSent:"Mensaje enviado. Puedes venir a hablar de ello en el jardín."
+});
+Object.assign(I18N.tl,{
+orMap:"Mapa ng mga organisasyon sa paligid ng Levinsky Garden",
+orDo:"Ano ang magagawa mo rito",
+sv_mesila_d:"Kumuha ng tulong, impormasyon at gabay sa karapatan, para sa iyo at sa pamilya mo. Puwedeng pumunta kahit walang Israeli ID.",
+orAsk:"Detalye: Mesila",
+orMail:"Email",
+ev_jam_t:"Gabi ng mga awit mula sa bahay",
+ev_jam_d:"Bawat isa ay may dalang awit mula sa bahay at sabay-sabay tayong tutugtog. May gitara, tambol at mikropono.",
+ev_graff_t:"Workshop sa graffiti",
+ev_graff_d:"Magpinta sa mga board kasama ang street artist. Sagot namin ang spray paint at guwantes.",
+ev_genna_t:"Pasko ng Ethiopia at Eritrea",
+ev_genna_d:"Mga awit, kape at tinapay ng pista. Imbitado ang lahat na magdiwang.",
+apT:"Mga anchor person",
+apLead:"Mga taga-rito na nasa hardin at kilala ang lahat. Puwedeng magtanong, humingi ng tulong, o makipagkuwentuhan lang.",
+apNow:"Nasa hardin ngayon",
+apNext:"Susunod na duty",
+apN2:"Daniel",
+apN3:"Grace",
+ap1D:"Kilala ang lahat dito. Tumutulong maghanap ng doktor, organisasyon o aktibidad.",
+ap2D:"Tumutulong sa mga form at sa paghahanda para sa appointment sa opisina o klinika.",
+ap3D:"Nag-aayos ng aktibidad para sa pamilya at nag-uugnay ng mga tao sa mga grupo.",
+apBook:"Magtakda ng pagkikita",
+apWho:"Kanino?",
+apDay:"Anong araw?",
+apHour:"Anong oras?",
+apSend:"Itakda",
+apDone:"Nakatakda na ang pagkikita",
+apPlace:"Ang bangko sa tabi ng library",
+apCancel:"Kanselahin ang pagkikita",
+apCanceled:"Kinansela ang pagkikita",
+apPick:"Pumili ng araw at oras",
+apUrgT:"Kailangan mo bang makipag-usap ngayon?",
+writeAnon:"Sumulat nang walang pangalan",
+anonSent:"Naipadala ang mensahe. Puwede kang pumunta sa hardin para pag-usapan ito."
+});
+Object.assign(I18N.th,{
+orMap:"แผนที่องค์กรรอบสวนเลวินสกี",
+orDo:"ทำอะไรได้ที่นี่",
+sv_mesila_d:"รับความช่วยเหลือ ข้อมูล และคำแนะนำเรื่องสิทธิ สำหรับคุณและครอบครัว มาได้แม้ไม่มีบัตรประชาชนอิสราเอล",
+orAsk:"สอบถาม: เมซิลา",
+orMail:"อีเมล",
+ev_jam_t:"ค่ำคืนเพลงจากบ้าน",
+ev_jam_d:"ทุกคนนำเพลงจากบ้านมาเล่นด้วยกัน มีกีตาร์ กลอง และไมโครโฟน",
+ev_graff_t:"เวิร์กช็อปกราฟฟิตี",
+ev_graff_d:"วาดบนแผ่นกระดานกับศิลปินข้างถนน เรามีสีสเปรย์และถุงมือให้",
+ev_genna_t:"คริสต์มาสเอธิโอเปียและเอริเทรีย",
+ev_genna_d:"เพลง กาแฟ และขนมปังเทศกาล ขอเชิญทุกคนมาฉลองด้วยกัน",
+apT:"ผู้ประสานหลัก",
+apLead:"คนในย่านที่อยู่ในสวนและรู้จักทุกคน ถามได้ ขอความช่วยเหลือได้ หรือแค่มาคุยกัน",
+apNow:"อยู่ในสวนตอนนี้",
+apNext:"เวรถัดไป",
+apN2:"แดเนียล",
+apN3:"เกรซ",
+ap1D:"รู้จักทุกคนที่นี่ ช่วยหาหมอ องค์กร หรือกิจกรรม",
+ap2D:"ช่วยกรอกแบบฟอร์มและเตรียมตัวก่อนนัดที่สำนักงานหรือคลินิก",
+ap3D:"จัดกิจกรรมสำหรับครอบครัวและช่วยให้ผู้คนได้เข้ากลุ่ม",
+apBook:"นัดพบ",
+apWho:"กับใคร",
+apDay:"วันไหน",
+apHour:"กี่โมง",
+apSend:"นัดเลย",
+apDone:"นัดเรียบร้อยแล้ว",
+apPlace:"ม้านั่งข้างห้องสมุด",
+apCancel:"ยกเลิกนัด",
+apCanceled:"ยกเลิกนัดแล้ว",
+apPick:"เลือกวันและเวลา",
+apUrgT:"ต้องการคุยตอนนี้ไหม",
+writeAnon:"เขียนข้อความโดยไม่บอกชื่อ",
+anonSent:"ส่งข้อความแล้ว มาคุยเรื่องนี้ที่สวนได้"
+});
+Object.assign(I18N.hi,{
+orMap:"लेविंस्की गार्डन के आसपास के संगठनों का नक्शा",
+orDo:"यहाँ आप क्या कर सकते हैं",
+sv_mesila_d:"अपने और अपने परिवार के अधिकारों के बारे में मदद, जानकारी और मार्गदर्शन पाएँ। इज़राइली पहचान पत्र के बिना भी आ सकते हैं।",
+orAsk:"जानकारी: मेसिला",
+orMail:"ईमेल",
+ev_jam_t:"घर के गीतों की शाम",
+ev_jam_d:"हर कोई घर से एक गीत लाता है और हम साथ बजाते हैं। गिटार, ढोल और माइक मौजूद हैं।",
+ev_graff_t:"ग्रैफ़िटी कार्यशाला",
+ev_graff_d:"स्ट्रीट आर्टिस्ट के साथ बोर्ड पर चित्र बनाएँ। स्प्रे और दस्ताने हम देंगे।",
+ev_genna_t:"इथियोपियाई और इरिट्रियाई क्रिसमस",
+ev_genna_d:"गीत, कॉफ़ी और त्योहार की रोटी। सब साथ मनाने के लिए आमंत्रित हैं।",
+apT:"एंकर व्यक्ति",
+apLead:"मोहल्ले के लोग जो बगीचे में रहते हैं और सबको जानते हैं। सवाल पूछें, मदद माँगें या बस बात करें।",
+apNow:"अभी बगीचे में",
+apNext:"अगली पाली",
+apN2:"डैनियल",
+apN3:"ग्रेस",
+ap1D:"यहाँ सबको जानती हैं। डॉक्टर, संगठन या गतिविधि ढूँढने में मदद करती हैं।",
+ap2D:"फ़ॉर्म भरने और दफ़्तर या क्लिनिक की मुलाकात की तैयारी में मदद करते हैं।",
+ap3D:"परिवारों के लिए गतिविधियाँ चलाती हैं और लोगों को समूहों से जोड़ती हैं।",
+apBook:"मुलाकात तय करें",
+apWho:"किसके साथ?",
+apDay:"किस दिन?",
+apHour:"किस समय?",
+apSend:"तय करें",
+apDone:"मुलाकात तय हो गई",
+apPlace:"लाइब्रेरी के पास की बेंच",
+apCancel:"मुलाकात रद्द करें",
+apCanceled:"मुलाकात रद्द हो गई",
+apPick:"दिन और समय चुनें",
+apUrgT:"अभी बात करनी है?",
+writeAnon:"बिना नाम के संदेश लिखें",
+anonSent:"संदेश भेज दिया गया। इस बारे में बात करने बगीचे में आ सकते हैं।"
+});
+Object.assign(I18N.am,{
+orMap:"በሌቪንስኪ የአትክልት ስፍራ ዙሪያ ያሉ ድርጅቶች ካርታ",
+orDo:"እዚህ ምን ማድረግ ይቻላል",
+sv_mesila_d:"ለእርስዎና ለቤተሰብዎ እርዳታ፣ መረጃና ስለ መብቶች ምክር ማግኘት። ያለ እስራኤል መታወቂያም መምጣት ይቻላል።",
+orAsk:"ለዝርዝር፦ መሲላ",
+orMail:"ኢሜይል",
+ev_jam_t:"ከቤት የመጡ ዘፈኖች ምሽት",
+ev_jam_d:"እያንዳንዱ ሰው ከቤቱ ዘፈን ያመጣል፣ አብረን እንጫወታለን። ጊታር፣ ከበሮና ማይክ አለ።",
+ev_graff_t:"የግራፊቲ ወርክሾፕ",
+ev_graff_d:"ከመንገድ ሠዓሊ ጋር በሰሌዳ ላይ እንሥላለን። ቀለምና ጓንት ከእኛ ነው።",
+ev_genna_t:"የኢትዮጵያና የኤርትራ ገና",
+ev_genna_d:"መዝሙር፣ ቡናና የበዓል ዳቦ። ሁሉም አብሮ እንዲያከብር ተጋብዟል።",
+apT:"መልህቅ ሰዎች",
+apLead:"በአትክልቱ ስፍራ የሚገኙና ሁሉንም የሚያውቁ የሰፈሩ ሰዎች። መጠየቅ፣ እርዳታ መፈለግ ወይም ዝም ብሎ ማውራት ይቻላል።",
+apNow:"አሁን በአትክልቱ ስፍራ",
+apNext:"ቀጣይ ተራ",
+apN2:"ዳንኤል",
+apN3:"ግሬስ",
+ap1D:"እዚህ ሁሉንም ታውቃለች። ሐኪም፣ ድርጅት ወይም እንቅስቃሴ ለማግኘት ትረዳለች።",
+ap2D:"ቅጾችን ለመሙላትና ለቢሮ ወይም ለክሊኒክ ቀጠሮ ለመዘጋጀት ይረዳል።",
+ap3D:"ለቤተሰቦች እንቅስቃሴ ታዘጋጃለች፣ ሰዎችንም ከቡድኖች ጋር ታገናኛለች።",
+apBook:"ቀጠሮ መያዝ",
+apWho:"ከማን ጋር?",
+apDay:"በየትኛው ቀን?",
+apHour:"በስንት ሰዓት?",
+apSend:"ቀጠሮ ያዝ",
+apDone:"ቀጠሮው ተይዟል",
+apPlace:"በቤተ መጻሕፍቱ አጠገብ ያለው አግዳሚ ወንበር",
+apCancel:"ቀጠሮውን መሰረዝ",
+apCanceled:"ቀጠሮው ተሰርዟል",
+apPick:"ቀንና ሰዓት ይምረጡ",
+apUrgT:"አሁን ማውራት ይፈልጋሉ?",
+writeAnon:"ያለ ስም መልእክት መጻፍ",
+anonSent:"መልእክቱ ተልኳል። በአትክልቱ ስፍራ መጥተው ስለሱ ማውራት ይችላሉ።"
+});
+Object.assign(I18N.ti,{
+orMap:"ካርታ ማሕበራት ኣብ ዙርያ ጀርዲን ሌቪንስኪ",
+orDo:"ኣብዚ እንታይ ክትገብር ትኽእል",
+sv_mesila_d:"ንዓኻን ንስድራቤትካን ሓገዝ፣ ሓበሬታን ምኽሪ ብዛዕባ መሰላትን ምርካብ። ብዘይ መንነት ወረቐት እስራኤል እውን ክትመጽእ ትኽእል።",
+orAsk:"ንዝርዝር፦ መሲላ",
+orMail:"ኢመይል",
+ev_jam_t:"ምሸት ደርፍታት ካብ ገዛ",
+ev_jam_d:"ነፍሲ ወከፍ ካብ ገዝኡ ደርፊ የምጽእ፣ ብሓባር ድማ ንጻወት። ጊታር፣ ከበሮን ማይክሮፎንን ኣሎ።",
+ev_graff_t:"ዎርክሾፕ ግራፊቲ",
+ev_graff_d:"ምስ ሰኣሊ ጎደና ኣብ ሰሌዳ ንስእል። ሕብርን ጓንትን ካባና እዩ።",
+ev_genna_t:"ልደት ኢትዮጵያን ኤርትራን",
+ev_genna_d:"መዝሙር፣ ቡንን ሕምባሻ በዓልን። ኩሉ ሰብ ብሓባር ከብዕል ዕዱም እዩ።",
+apT:"መልሕቕ ሰባት",
+apLead:"ኣብ ጀርዲን ዝርከቡን ንኹሉ ዝፈልጡን ሰባት እቲ ገዛውቲ። ክትሓትት፣ ሓገዝ ክትደሊ ወይ ጥራይ ክትዛረብ ትኽእል።",
+apNow:"ሕጂ ኣብ ጀርዲን",
+apNext:"ዝቕጽል ተራ",
+apN2:"ዳንኤል",
+apN3:"ግሬስ",
+ap1D:"ኣብዚ ንኹሉ ትፈልጥ። ሓኪም፣ ማሕበር ወይ ንጥፈት ንምርካብ ትሕግዝ።",
+ap2D:"ቅጥዕታት ንምምላእን ንቆጸራ ቤት ጽሕፈት ወይ ክሊኒክ ንምድላውን ይሕግዝ።",
+ap3D:"ንስድራቤታት ንጥፈታት ተዳሉ፣ ንሰባት ድማ ምስ ጉጅለታት ተራኽብ።",
+apBook:"ቆጸራ ምሓዝ",
+apWho:"ምስ መን?",
+apDay:"ኣብ ኣየናይ መዓልቲ?",
+apHour:"ሰዓት ክንደይ?",
+apSend:"ቆጸራ ሓዝ",
+apDone:"ቆጸራ ተታሒዙ",
+apPlace:"ኣብ ጥቓ ቤት ንባብ ዘሎ መንበር",
+apCancel:"ቆጸራ ሰርዝ",
+apCanceled:"ቆጸራ ተሰሪዙ",
+apPick:"መዓልትን ሰዓትን ምረጽ",
+apUrgT:"ሕጂ ክትዛረብ ትደሊ ዲኻ?",
+writeAnon:"ብዘይ ስም መልእኽቲ ምጽሓፍ",
+anonSent:"መልእኽቲ ተላኢኹ። ኣብ ጀርዲን መጺእካ ብዛዕባኡ ክትዛረብ ትኽእል።"
+});
+
+/* ----- המפה המאוירת: זמן הליכה, כפתור ״כל המפה״ ושם התחנה ----- */
+Object.assign(I18N.he,{orWalk:"{x} דקות הליכה מהגינה", orAll:"כל המפה", orCbs:"התחנה המרכזית"});
+Object.assign(I18N.en,{orWalk:"{x} min walk from the garden", orAll:"Whole map", orCbs:"Central Bus Station"});
+Object.assign(I18N.ar,{orWalk:"مشيًا من الحديقة: {x} دقيقة", orAll:"كل الخريطة", orCbs:"محطة الحافلات المركزية"});
+Object.assign(I18N.ru,{orWalk:"{x} мин пешком от сада", orAll:"Вся карта", orCbs:"Автовокзал"});
+Object.assign(I18N.es,{orWalk:"A {x} min a pie del jardín", orAll:"Todo el mapa", orCbs:"Estación Central"});
+Object.assign(I18N.tl,{orWalk:"{x} minutong lakad mula sa hardin", orAll:"Buong mapa", orCbs:"Central Bus Station"});
+Object.assign(I18N.th,{orWalk:"เดินจากสวน {x} นาที", orAll:"แผนที่ทั้งหมด", orCbs:"สถานีขนส่งกลาง"});
+Object.assign(I18N.hi,{orWalk:"बगीचे से पैदल {x} मिनट", orAll:"पूरा नक्शा", orCbs:"सेंट्रल बस स्टेशन"});
+Object.assign(I18N.am,{orWalk:"ከአትክልቱ ስፍራ በእግር {x} ደቂቃ", orAll:"ሙሉ ካርታ", orCbs:"ማዕከላዊ አውቶቡስ ጣቢያ"});
+Object.assign(I18N.ti,{orWalk:"ካብ ጀርዲን ብእግሪ {x} ደቒቓ", orAll:"ምሉእ ካርታ", orCbs:"ማእከላይ መደበር ኣውቶቡስ"});
+Object.assign(I18N.he,{orLead:"ארגונים ומרכזים שכבר פועלים בשכונה. לוחצים על מרכז במפה כדי לקבל מידע.", orClose:"סגירה", orLgC:"מרכז או ארגון", orLgW:"מסלול הליכה", orLgR:"רכבת קלה בבנייה"});
+Object.assign(I18N.en,{orLead:"Groups and centers already active in the neighborhood. Tap a center on the map for information.", orClose:"Close", orLgC:"Center", orLgW:"Walking route", orLgR:"Light rail (being built)"});
+Object.assign(I18N.ar,{orLead:"جمعيات ومراكز تعمل في الحي. اضغط على مركز في الخريطة للحصول على معلومات.", orClose:"إغلاق", orLgC:"مركز أو جمعية", orLgW:"مسار المشي", orLgR:"القطار الخفيف (قيد البناء)"});
+Object.assign(I18N.ru,{orLead:"Организации и центры, которые уже есть в районе. Нажмите на центр на карте, чтобы узнать больше.", orClose:"Закрыть", orLgC:"Центр или организация", orLgW:"Пеший маршрут", orLgR:"Трамвай (строится)"});
+Object.assign(I18N.es,{orLead:"Organizaciones y centros activos en el barrio. Toca un centro en el mapa para ver su información.", orClose:"Cerrar", orLgC:"Centro u organización", orLgW:"Ruta a pie", orLgR:"Tren ligero (en obras)"});
+Object.assign(I18N.tl,{orLead:"Mga grupo at sentrong aktibo na sa lugar. Pindutin ang isang sentro sa mapa para sa impormasyon.", orClose:"Isara", orLgC:"Sentro", orLgW:"Ruta ng paglakad", orLgR:"Light rail (ginagawa pa)"});
+Object.assign(I18N.th,{orLead:"องค์กรและศูนย์ที่ทำงานในย่านนี้อยู่แล้ว แตะศูนย์บนแผนที่เพื่อดูข้อมูล", orClose:"ปิด", orLgC:"ศูนย์หรือองค์กร", orLgW:"เส้นทางเดิน", orLgR:"รถไฟฟ้ารางเบา (กำลังก่อสร้าง)"});
+Object.assign(I18N.hi,{orLead:"मोहल्ले में पहले से काम कर रहे संगठन और केंद्र। जानकारी के लिए नक्शे पर किसी केंद्र को दबाएँ।", orClose:"बंद करें", orLgC:"केंद्र या संगठन", orLgW:"पैदल रास्ता", orLgR:"लाइट रेल (निर्माणाधीन)"});
+Object.assign(I18N.am,{orLead:"በሰፈሩ ውስጥ የሚሠሩ ድርጅቶችና ማዕከላት። መረጃ ለማግኘት በካርታው ላይ ማዕከል ይጫኑ።", orClose:"ዝጋ", orLgC:"ማዕከል ወይም ድርጅት", orLgW:"የእግር መንገድ", orLgR:"ቀላል ባቡር (በግንባታ ላይ)"});
+Object.assign(I18N.ti,{orLead:"ኣብቲ ገዛውቲ ዝሰርሑ ዘለዉ ማሕበራትን ማእከላትን። ሓበሬታ ንምርካብ ኣብ ካርታ ማእከል ጠውቕ።", orClose:"ዕጾ", orLgC:"ማእከል ወይ ማሕበር", orLgW:"መንገዲ እግሪ", orLgR:"ቀሊል ባቡር (ኣብ ህንጸት)"});
+
+/* ----- מרכז דרור ו־CEC: לפי המפה והתיאור במצגת של ליטל ושיר ----- */
+Object.assign(I18N.he,{or_dror_d:"ליווי, טיפול, שיקום ופעילות חברתית לאנשים שחיים ברחוב.", or_dror_a:"ליד הרציף, רחוב הגליל", or_cec_a:"בתחנה המרכזית החדשה. קומה ושעות: באתר הספרייה"});
+Object.assign(I18N.en,{or_dror_d:"Support, treatment, rehabilitation and social activities for people living on the street.", or_dror_a:"Next to HaRatzif, HaGalil St", or_cec_a:"In the New Central Bus Station. Floor and hours: on the library website"});
+Object.assign(I18N.ar,{or_dror_d:"مرافقة وعلاج وتأهيل ونشاط اجتماعي للأشخاص الذين يعيشون في الشارع.", or_dror_a:"بجانب هراتسيف، شارع هجليل", or_cec_a:"في محطة الحافلات المركزية الجديدة. الطابق والساعات: في موقع المكتبة"});
+Object.assign(I18N.ru,{or_dror_d:"Поддержка, лечение, реабилитация и общение для людей, живущих на улице.", or_dror_a:"Рядом с «Ха-Рациф», ул. Ха-Галиль", or_cec_a:"В новом автовокзале. Этаж и часы: на сайте библиотеки"});
+Object.assign(I18N.es,{or_dror_d:"Acompañamiento, tratamiento, rehabilitación y actividades sociales para personas que viven en la calle.", or_dror_a:"Junto a HaRatzif, calle HaGalil", or_cec_a:"En la Nueva Estación Central. Piso y horario: en la web de la biblioteca"});
+Object.assign(I18N.tl,{or_dror_d:"Suporta, gamutan, rehabilitasyon at gawaing panlipunan para sa mga taong nakatira sa kalye.", or_dror_a:"Katabi ng HaRatzif, HaGalil St", or_cec_a:"Sa New Central Bus Station. Palapag at oras: sa website ng aklatan"});
+Object.assign(I18N.th,{or_dror_d:"ดูแล บำบัด ฟื้นฟู และกิจกรรมทางสังคมสำหรับคนที่ใช้ชีวิตบนถนน", or_dror_a:"ข้างฮาราตซิฟ ถนนฮากาลิล", or_cec_a:"ในสถานีขนส่งกลางแห่งใหม่ ชั้นและเวลา: ดูที่เว็บไซต์ห้องสมุด"});
+Object.assign(I18N.hi,{or_dror_d:"सड़क पर रहने वाले लोगों के लिए साथ, इलाज, पुनर्वास और सामाजिक गतिविधियाँ।", or_dror_a:"हारात्सिफ़ के पास, हागलिल स्ट्रीट", or_cec_a:"नए सेंट्रल बस स्टेशन में। मंज़िल और समय: लाइब्रेरी की वेबसाइट पर"});
+Object.assign(I18N.am,{or_dror_d:"በጎዳና ለሚኖሩ ሰዎች ድጋፍ፣ ሕክምና፣ ማገገሚያና ማህበራዊ እንቅስቃሴ።", or_dror_a:"ከሃራጺፍ አጠገብ፣ ሃጋሊል መንገድ", or_cec_a:"በአዲሱ ማዕከላዊ አውቶቡስ ጣቢያ። ፎቅና ሰዓት፦ በቤተ መጻሕፍቱ ድረ ገጽ"});
+Object.assign(I18N.ti,{or_dror_d:"ኣብ ጎደና ንዝነብሩ ሰባት ደገፍ፣ ሕክምና፣ ተሃድሶን ማሕበራዊ ንጥፈታትን።", or_dror_a:"ኣብ ጥቓ ሃራጺፍ፣ ጎደና ሃጋሊል", or_cec_a:"ኣብ ሓድሽ ማእከላይ መደበር ኣውቶቡስ። ደርብን ሰዓታትን፦ ኣብ መርበብ ቤተ መጻሕፍቲ"});
+
+/* ----- ספריית גן לוינסקי: סגורה בגינה, פועלת בתחנה המרכזית (מייל מהספרייה, 14.12.2026) ----- */
+Object.assign(I18N.he,{or_lib_d:"הספרייה שבגינה סגורה בינתיים. הפעילות עברה לתחנה המרכזית החדשה.", orShut:"סגור כרגע", orMoved:"למקום החדש", or_cec_t:"המרכז החינוכי של הספרייה (CEC)", or_cec_d:"אוניברסיטה קהילתית למבוגרים: שפות, מחשבים, צילום ותפירה. אחר הצהריים: מרכז חינוכי לילדים ולנוער.", sv_lib_d:"אחר הצהריים: מרכז חינוכי לילדים ולנוער. למבוגרים: אוניברסיטה קהילתית. הספרייה שבגינה סגורה כרגע.", sv_lib_a:"בתחנה המרכזית החדשה"});
+Object.assign(I18N.en,{or_lib_d:"The library in the garden is closed for now. Its activities moved to the New Central Bus Station.", orShut:"Closed for now", orMoved:"Go to the new place", or_cec_t:"The library's education center (CEC)", or_cec_d:"Community university for adults: languages, computers, photography and sewing. Afternoons: education center for children and teens.", sv_lib_d:"Afternoons: education center for children and teens. For adults: a community university. The library in the garden is closed for now.", sv_lib_a:"In the New Central Bus Station"});
+Object.assign(I18N.ar,{or_lib_d:"المكتبة في الحديقة مغلقة حاليًا. انتقلت الأنشطة إلى محطة الحافلات المركزية الجديدة.", orShut:"مغلق حاليًا", orMoved:"إلى المكان الجديد", or_cec_t:"المركز التربوي للمكتبة (CEC)", or_cec_d:"جامعة مجتمعية للكبار: لغات، حاسوب، تصوير وخياطة. بعد الظهر: مركز تربوي للأطفال والشباب.", sv_lib_d:"بعد الظهر: مركز تربوي للأطفال والشباب. للكبار: جامعة مجتمعية. المكتبة في الحديقة مغلقة حاليًا.", sv_lib_a:"في محطة الحافلات المركزية الجديدة"});
+Object.assign(I18N.ru,{or_lib_d:"Библиотека в саду пока закрыта. Занятия перенесены в новый центральный автовокзал.", orShut:"Пока закрыто", orMoved:"Где теперь", or_cec_t:"Образовательный центр библиотеки (CEC)", or_cec_d:"Общинный университет для взрослых: языки, компьютер, фото и шитьё. После обеда: учебный центр для детей и подростков.", sv_lib_d:"После обеда: учебный центр для детей и подростков. Для взрослых: общинный университет. Библиотека в саду пока закрыта.", sv_lib_a:"В новом центральном автовокзале"});
+Object.assign(I18N.es,{or_lib_d:"La biblioteca del jardín está cerrada por ahora. Sus actividades se trasladaron a la Nueva Estación Central.", orShut:"Cerrado por ahora", orMoved:"Ir al nuevo lugar", or_cec_t:"Centro educativo de la biblioteca (CEC)", or_cec_d:"Universidad comunitaria para adultos: idiomas, informática, fotografía y costura. Por la tarde: centro educativo para niños y jóvenes.", sv_lib_d:"Por la tarde: centro educativo para niños y jóvenes. Para adultos: universidad comunitaria. La biblioteca del jardín está cerrada por ahora.", sv_lib_a:"En la Nueva Estación Central de Autobuses"});
+Object.assign(I18N.tl,{or_lib_d:"Sarado muna ang library sa hardin. Lumipat ang mga aktibidad sa New Central Bus Station.", orShut:"Sarado muna", orMoved:"Sa bagong lugar", or_cec_t:"Education center ng library (CEC)", or_cec_d:"Community university para sa matatanda: wika, computer, potograpiya at pananahi. Sa hapon: education center para sa mga bata at kabataan.", sv_lib_d:"Sa hapon: education center para sa mga bata at kabataan. Para sa matatanda: community university. Sarado muna ang library sa hardin.", sv_lib_a:"Sa New Central Bus Station"});
+Object.assign(I18N.th,{or_lib_d:"ห้องสมุดในสวนปิดอยู่ในขณะนี้ กิจกรรมย้ายไปที่สถานีขนส่งกลางแห่งใหม่", orShut:"ปิดชั่วคราว", orMoved:"ไปที่แห่งใหม่", or_cec_t:"ศูนย์การศึกษาของห้องสมุด (CEC)", or_cec_d:"มหาวิทยาลัยชุมชนสำหรับผู้ใหญ่: ภาษา คอมพิวเตอร์ ถ่ายภาพ และตัดเย็บ ช่วงบ่าย: ศูนย์การศึกษาสำหรับเด็กและเยาวชน", sv_lib_d:"ช่วงบ่าย: ศูนย์การศึกษาสำหรับเด็กและเยาวชน สำหรับผู้ใหญ่: มหาวิทยาลัยชุมชน ห้องสมุดในสวนปิดอยู่ในขณะนี้", sv_lib_a:"ในสถานีขนส่งกลางแห่งใหม่"});
+Object.assign(I18N.hi,{or_lib_d:"बगीचे वाली लाइब्रेरी अभी बंद है। गतिविधियाँ नए सेंट्रल बस स्टेशन में चली गई हैं।", orShut:"अभी बंद", orMoved:"नई जगह देखें", or_cec_t:"लाइब्रेरी का शिक्षा केंद्र (CEC)", or_cec_d:"वयस्कों के लिए सामुदायिक विश्वविद्यालय: भाषाएँ, कंप्यूटर, फ़ोटोग्राफ़ी और सिलाई। दोपहर बाद: बच्चों और किशोरों का शिक्षा केंद्र।", sv_lib_d:"दोपहर बाद: बच्चों और किशोरों का शिक्षा केंद्र। वयस्कों के लिए: सामुदायिक विश्वविद्यालय। बगीचे वाली लाइब्रेरी अभी बंद है।", sv_lib_a:"नए सेंट्रल बस स्टेशन में"});
+Object.assign(I18N.am,{or_lib_d:"በአትክልቱ ስፍራ ያለው ቤተ መጻሕፍት ለጊዜው ተዘግቷል። እንቅስቃሴዎቹ ወደ አዲሱ ማዕከላዊ አውቶቡስ ጣቢያ ተዛውረዋል።", orShut:"ለጊዜው ዝግ", orMoved:"ወደ አዲሱ ቦታ", or_cec_t:"የቤተ መጻሕፍቱ የትምህርት ማዕከል (CEC)", or_cec_d:"የማህበረሰብ ዩኒቨርሲቲ ለአዋቂዎች፦ ቋንቋ፣ ኮምፒውተር፣ ፎቶግራፍና ልብስ ስፌት። ከሰዓት በኋላ፦ የልጆችና ወጣቶች የትምህርት ማዕከል።", sv_lib_d:"ከሰዓት በኋላ፦ የልጆችና ወጣቶች የትምህርት ማዕከል። ለአዋቂዎች፦ የማህበረሰብ ዩኒቨርሲቲ። በአትክልቱ ስፍራ ያለው ቤተ መጻሕፍት ለጊዜው ተዘግቷል።", sv_lib_a:"በአዲሱ ማዕከላዊ አውቶቡስ ጣቢያ"});
+Object.assign(I18N.ti,{or_lib_d:"ኣብ ጀርዲን ዘሎ ቤት ንባብ ንግዚኡ ዕጹው እዩ። ንጥፈታት ናብ ሓድሽ ማእከላይ መደበር ኣውቶቡስ ግዒዙ።", orShut:"ንግዚኡ ዕጹው", orMoved:"ናብ ሓድሽ ቦታ", or_cec_t:"ማእከል ትምህርቲ ናይ ቤት ንባብ (CEC)", or_cec_d:"ዩኒቨርሲቲ ማሕበረሰብ ንዓበይቲ፦ ቋንቋ፣ ኮምፒተር፣ ስእልን ስፌትን። ድሕሪ ቀትሪ፦ ማእከል ትምህርቲ ንቆልዑን መንእሰያትን።", sv_lib_d:"ድሕሪ ቀትሪ፦ ማእከል ትምህርቲ ንቆልዑን መንእሰያትን። ንዓበይቲ፦ ዩኒቨርሲቲ ማሕበረሰብ። ኣብ ጀርዲን ዘሎ ቤት ንባብ ንግዚኡ ዕጹው እዩ።", sv_lib_a:"ኣብ ሓድሽ ማእከላይ መደበር ኣውቶቡስ"});
