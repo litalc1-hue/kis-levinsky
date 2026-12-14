@@ -211,7 +211,12 @@ const go=h=>{location.hash=h};
 window.addEventListener('hashchange',render);
 function route(){const h=location.hash.slice(1);if(!uiLang)return['welcome'];if(!h)return['home'];return h.split('/')}
 function topbar(title,{back=true}={}){return `<div class="topbar">${back?`<button class="iconbtn" data-back aria-label="${t('back')}">${ic('back')}</button>`:'<span></span>'}<span class="title">${title||''}</span><span style="width:48px"></span></div>`}
-function head(){return `<div class="topbar"><p class="eyebrow">${t('appName')}</p><button class="iconbtn" data-go="welcome-lang" aria-label="${t('changeLang')}">${ic('globe')}</button></div>`}
+/* the students' logo (slide 25 of their deck): the full logo, and the three figures alone */
+const MARK='<img class="mark" src="images/logo-mark.png" alt="" width="256" height="256">';
+const logo=c=>`<img class="logo ${c}" src="images/logo.png" alt="${esc(t('appName'))}" width="720" height="679">`;
+const slogan=()=>`${t('slogan1').replace(/\s*[–-]\s*$/,'').trim()} – ${t('slogan2')}`;
+const brandName=()=>isHe()?'':`<p class="eyebrow">${t('appName')}</p>`; // the logo itself is in Hebrew
+function head(){return `<div class="topbar"><p class="eyebrow brand">${MARK}<span>${t('appName')}</span></p><button class="iconbtn" data-go="welcome-lang" aria-label="${t('changeLang')}">${ic('globe')}</button></div>`}
 function renderNav(active){
  if(!active){$nav.style.display='none';return}
  $nav.style.display='';
@@ -249,8 +254,8 @@ function vWelcome(){
    <div class="b blob3 bg-sage" style="width:180px;height:120px;inset-inline-end:60px;top:150px;font-size:15px">مرحبا · Привет<br>Hola</div>
    <div class="flower" style="inset-inline-start:24px;top:186px">${flower(64,'#F0A265',9)}</div>
   </div>
-  <p class="eyebrow">${t('appName')}</p>
-  <h1 class="h1">${t('slogan1')}<br><em>${t('slogan2')}</em></h1>
+  <h1 class="wl">${logo('big')}</h1>
+   <div style="text-align:center">${brandName()}<p class="small muted">${slogan()}</p></div>
   <p class="muted" style="margin-top:10px">${t('welcomeLead')}</p>
   <h2 class="h3 section" id="langq">${t('chooseLang')}</h2>
   <div class="lang-grid" role="group" aria-labelledby="langq">
@@ -264,12 +269,11 @@ function vWelcome(){
 function vHome(){
  const ev=upcoming(),next=ev.find(e=>!ended(e))||ev[0],np=dparts(next.date),active=onNow(next.date,next.time),ap=onShift();
  const tiles=[['community/lang','chat','butter','iwLang'],['events','calendar','sage','iwJoin'],['join','brush','orange','iwMake'],['community/stage','mic','lilac','iwStage'],['hood/orgs','hand','blush','iwGive'],['hood/support','bench','sage','iwTalk']];
- return `${head()}
- <p class="h3">${t('hello')}</p>
- <h1 class="h1" style="margin-top:4px">${t('slogan1')}<br><em>${t('slogan2')}</em></h1>
+ return `<div class="home-top">${logo('')}<button class="iconbtn" data-go="welcome-lang" aria-label="${t('changeLang')}">${ic('globe')}</button></div>
+  ${brandName()}<h1 class="h2">${t('hello')}</h1><p class="small muted">${slogan()}</p>
  <section class="now section" aria-labelledby="nowT">
   <div class="flower" style="inset-inline-end:-26px;top:-26px;opacity:.9">${flower(110,'#F5E2A0',10)}</div>
-  <div class="row"><span class="dot ${active?'':'off'}" aria-hidden="true"></span><h2 id="nowT" class="small" style="font-weight:600">${t('gardenNow')} · ${active?t('activeNow'):t('nextUp')}</h2></div>
+  <div class="row" style="position:relative;z-index:1"><span class="dot ${active?'':'off'}" aria-hidden="true"></span><h2 id="nowT" class="small" style="font-weight:600">${t('gardenNow')} · ${active?t('activeNow'):t('nextUp')}</h2></div>
   <button class="tap" data-go="event/${next.id}" style="margin-top:10px">
    <p class="h2" style="max-width:85%">${esc(t('ev_'+next.id+'_t'))}</p>
    <p class="muted small" style="margin-top:4px">${np.dow} ${np.day} ${np.mon} · <span dir="ltr">${next.time}</span> · ${t('place_'+next.place)}</p>
@@ -491,7 +495,7 @@ function pickLang(kind,c){
 const orgName=o=>t(o.tKey||(o.kis?'':'or_')+o.id+'_t');
 function kisCard(o){
  const all=o===KIS;
- return `<article class="svc"><div class="row"><span class="ic-wrap bg-butter">${ic(o.icon)}</span><h3 class="h3" tabindex="-1" style="flex:1;min-width:0">${orgName(o)}</h3></div>
+ return `<article class="svc"><div class="row"><span class="ic-wrap bg-butter"${all?' style="background:var(--cream)"':''}>${all?MARK:ic(o.icon)}</span><h3 class="h3" tabindex="-1" style="flex:1;min-width:0">${orgName(o)}</h3></div>
   <p style="margin-top:12px">${t(o.id+'_d')}</p>
   ${all?`<div class="zlist">${ZONES.map(z=>`<button data-org="${z.id}"><span>${ic(z.icon)}</span><span>${orgName(z)}</span></button>`).join('')}</div>`:''}
   <p class="small muted" style="margin-top:10px">${t('kisNote')}</p>
@@ -512,8 +516,8 @@ function vOrgs(){
  const lg=x=>`<svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true">${x}</svg>`;
  return `<h2 class="h2 section">${t('orT')}</h2><p class="muted" style="margin-top:4px">${t('orLead')}</p>
  <div class="omap" id="omap" dir="ltr" role="region" aria-label="${esc(t('orMap'))}"></div>
- <ul class="mleg"><li>${lg('<circle cx="13" cy="8" r="6.5" fill="#F3DE8A" stroke="#6B3A63" stroke-width="2"/>')}${t('kis_t')}</li><li>${lg('<circle cx="13" cy="8" r="7" fill="#6B3A63"/>')}${t('orLgC')}</li><li>${lg('<rect x="2" y="2" width="22" height="12" rx="3" fill="#DCE6CF" stroke="#8FA577" stroke-width="1.5"/>')}${t('gardenName')}</li><li>${lg('<path d="M1 8h24" stroke="#E0762A" stroke-width="4" stroke-dasharray="6 3"/>')}${t('orLgW')}</li><li>${lg('<path d="M1 8h24" stroke="#A9679D" stroke-width="3" stroke-dasharray="9 5"/>')}${t('orLgR')}</li></ul>
- <div class="olist section">${[KIS,...ORGS].map(o=>`<button data-org="${o.id}" aria-pressed="false" aria-haspopup="dialog"${o.kis?' class="kis"':''}><span>${ic(o.icon)}</span><span>${orgName(o)}</span></button>`).join('')}</div>`;
+ <ul class="mleg"><li>${MARK}${t('kis_t')}</li><li>${lg('<circle cx="13" cy="8" r="7" fill="#6B3A63"/>')}${t('orLgC')}</li><li>${lg('<rect x="2" y="2" width="22" height="12" rx="3" fill="#DCE6CF" stroke="#8FA577" stroke-width="1.5"/>')}${t('gardenName')}</li><li>${lg('<path d="M1 8h24" stroke="#E0762A" stroke-width="4" stroke-dasharray="6 3"/>')}${t('orLgW')}</li><li>${lg('<path d="M1 8h24" stroke="#A9679D" stroke-width="3" stroke-dasharray="9 5"/>')}${t('orLgR')}</li></ul>
+ <div class="olist section">${[KIS,...ORGS].map(o=>`<button data-org="${o.id}" aria-pressed="false" aria-haspopup="dialog"${o.kis?' class="kis"':''}><span>${o.kis?MARK:ic(o.icon)}</span><span>${orgName(o)}</span></button>`).join('')}</div>`;
 }
 /* Tapping a center (pin, building or list row) opens its info sheet and shows the way there */
 let orgBack=null;
@@ -587,7 +591,7 @@ function initMap(){
   svg.addEventListener('click',e=>{const f=e.target.closest('[data-foot]');if(f&&f.dataset.foot!=='cbs')pickOrg(f.dataset.foot)});
   lmap.on('zoomend',mapScale);mapScale();
   const C=L.control({position:'topright'});C.onAdd=()=>{const b=L.DomUtil.create('button','mall');b.type='button';b.textContent=t('orAll');b.hidden=true;L.DomEvent.disableClickPropagation(b);b.onclick=()=>{closeOrg();whole(true);b.hidden=true};return b};C.addTo(lmap);
-  PLACES.forEach(o=>{const m=L.marker(o.ll,{icon:L.divIcon({className:'opin'+(o.shut?' shut':'')+(o.kis?o===KIS?' kpin':' kpin zpin':''),html:ic(o.icon)+`<b class="l-${MAPLAB[o.id]}" dir="auto">${o.kis&&o!==KIS?t(o.id+'_s'):(orgName(o).match(/\((\w+)\)/)||[,orgName(o).split(' – ')[0]])[1]}${o.shut?`<small>${t('orShut')}</small>`:''}</b>`,iconSize:[44,44]})}).addTo(lmap).on('click',()=>pickOrg(o.id)),e=m.getElement();
+  PLACES.forEach(o=>{const m=L.marker(o.ll,{icon:L.divIcon({className:'opin'+(o.shut?' shut':'')+(o.kis?o===KIS?' kpin':' kpin zpin':''),html:(o===KIS?MARK:ic(o.icon))+`<b class="l-${MAPLAB[o.id]}" dir="auto">${o.kis&&o!==KIS?t(o.id+'_s'):(orgName(o).match(/\((\w+)\)/)||[,orgName(o).split(' – ')[0]])[1]}${o.shut?`<small>${t('orShut')}</small>`:''}</b>`,iconSize:[44,44]})}).addTo(lmap).on('click',()=>pickOrg(o.id)),e=m.getElement();
    e.dataset.org=o.id;e.setAttribute('aria-label',orgName(o));e.setAttribute('aria-haspopup','dialog');e.setAttribute('aria-pressed','false')});
  }).catch(e=>{console.warn(e);const el=document.getElementById('omap');if(el)el.hidden=true});
 }
