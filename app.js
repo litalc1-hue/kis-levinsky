@@ -28,6 +28,8 @@ const P={
  plus:'<path d="M12 5v14M5 12h14"/>',
  bench:'<path d="M3 10h18M5 10V6h14v4M4 14h16M6 14v5M18 14v5"/>',
  upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+ kis:'<circle cx="12" cy="5" r="2.1"/><circle cx="5" cy="17" r="2.1"/><circle cx="19" cy="17" r="2.1"/><path d="M15 6.5a8 8 0 0 1 4.6 7M16 19.6a8 8 0 0 1-8 0M4.4 13.5A8 8 0 0 1 9 6.5"/>',
+ slide:'<path d="M5 21V4h6v5c1 5 4 9 10 10.5M11 9v12M5 9h6M5 13h6M5 17h6"/>',
  brush:'<path d="M14.5 4.5 19.5 9.5 11 18l-5-5z"/><path d="M6 13c-2 0-3 1.5-3 3.5S2 20 2 20s4 .5 5.5-1 1.5-3-1.5-6z"/>',
  drum:'<ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v9c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/>',
  guitar:'<path d="m20 4-6 6"/><path d="M14 10a4 4 0 0 0-5.5.5c-1 1-.8 2-2.5 2.5S3 14 3 16.5 5 21 7.5 21s3-1.5 3.5-3 1.5-1.5 2.5-2.5A4 4 0 0 0 14 10z"/><circle cx="9" cy="15" r="1.3"/>',
@@ -132,6 +134,16 @@ const ORGS=[
  {id:'dror',icon:'heart',color:'blush',ll:[32.06098,34.77838],addrKey:'or_dror_a',map:'32.06098,34.77838'},
  {id:'cec',icon:'chat',color:'lilac',ll:[32.05625,34.77963],addrKey:'or_cec_a',map:'התחנה המרכזית החדשה תל אביב',mail:'arteam.gl@gmail.com',web:LIB+'copy-of-%D7%9E%D7%A8%D7%9B%D7%96-%D7%99%D7%9C%D7%93%D7%99%D7%9D-%D7%95%D7%A0%D7%95%D7%A2%D7%A8'}
 ];
+/* The health pocket itself: five areas, placed as on slide 28 of the students' proposal (aligned to the map by the kindergartens and the shelter). */
+const KIS={id:'kis',kis:true,icon:'kis',ll:[32.05790,34.77862],map:'גינת לוינסקי תל אביב'};
+const ZONES=[
+ {id:'z_art',icon:'brush',ll:[32.05776,34.77822],go:'art'},
+ {id:'z_anchor',icon:'hand',ll:[32.05780,34.77862],go:'hood/support',poly:[[32.057819,34.778561],[32.057839,34.778621],[32.057775,34.778668],[32.057754,34.778611]]},
+ {id:'z_play',icon:'slide',ll:[32.05796,34.77852],go:'event/kids'},
+ {id:'z_music',icon:'guitar',ll:[32.05806,34.77873],go:'community/stage',poly:[[32.058081,34.778682],[32.05806,34.778774],[32.058024,34.778769],[32.05804,34.778681]]},
+ {id:'z_meet',icon:'users',ll:[32.05797,34.77888],go:'event/coffee'}
+].map(z=>({...z,kis:true}));
+const PLACES=[...ORGS,KIS,...ZONES];
 /* Anchor people: invented examples. sh = weekly shifts [[days 0=Sunday], hours] */
 const PEOPLE=[
  {id:'miriam',n:'anchorName',d:'ap1D',color:'butter',langs:['he','en','am'],sh:[[[0,2,4],'16:00–20:00']]},
@@ -476,9 +488,18 @@ function pickLang(kind,c){
 }
 
 /* ---------- מפת הארגונים ---------- */
-const orgName=o=>t(o.tKey||'or_'+o.id+'_t');
+const orgName=o=>t(o.tKey||(o.kis?'':'or_')+o.id+'_t');
+function kisCard(o){
+ const all=o===KIS;
+ return `<article class="svc"><div class="row"><span class="ic-wrap bg-butter">${ic(o.icon)}</span><h3 class="h3" tabindex="-1" style="flex:1;min-width:0">${orgName(o)}</h3></div>
+  <p style="margin-top:12px">${t(o.id+'_d')}</p>
+  ${all?`<div class="zlist">${ZONES.map(z=>`<button data-org="${z.id}"><span>${ic(z.icon)}</span><span>${orgName(z)}</span></button>`).join('')}</div>`:''}
+  <p class="small muted" style="margin-top:10px">${t('kisNote')}</p>
+  <div class="svc-actions">${all?`<a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.map)}" target="_blank" rel="noopener">${ic('pin','sm')} ${t('directions')}</a>`:`<button class="btn btn-dark" data-go="${o.go}">${ic('arrow','ic-dir')} ${t('kisGo')}</button><button class="btn btn-light" data-org="kis">${ic('kis','sm')} ${t('kisAll')}</button>`}</div></article>`;
+}
 function orgCard(){
- const o=ORGS.find(o=>o.id===orgSel),addr=o.addr?addrOf(o.addr):t(o.addrKey);
+ const o=PLACES.find(o=>o.id===orgSel);if(o.kis)return kisCard(o);
+ const addr=o.addr?addrOf(o.addr):t(o.addrKey);
  const maps=o.map?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.map):'';
  const link=(h,icn,txt,cls='btn-light')=>`<a class="btn ${cls}" href="${h}" ${/^(tel|mailto)/.test(h)?'':'target="_blank" rel="noopener"'}>${ic(icn,'sm')} ${txt}</a>`;
  const tel=n=>`<bdi dir="ltr">${n}</bdi>`;
@@ -491,14 +512,14 @@ function vOrgs(){
  const lg=x=>`<svg width="26" height="16" viewBox="0 0 26 16" fill="none" aria-hidden="true">${x}</svg>`;
  return `<h2 class="h2 section">${t('orT')}</h2><p class="muted" style="margin-top:4px">${t('orLead')}</p>
  <div class="omap" id="omap" dir="ltr" role="region" aria-label="${esc(t('orMap'))}"></div>
- <ul class="mleg"><li>${lg('<circle cx="13" cy="8" r="7" fill="#6B3A63"/>')}${t('orLgC')}</li><li>${lg('<rect x="2" y="2" width="22" height="12" rx="3" fill="#DCE6CF" stroke="#8FA577" stroke-width="1.5"/>')}${t('gardenName')}</li><li>${lg('<path d="M1 8h24" stroke="#E0762A" stroke-width="4" stroke-dasharray="6 3"/>')}${t('orLgW')}</li><li>${lg('<path d="M1 8h24" stroke="#A9679D" stroke-width="3" stroke-dasharray="9 5"/>')}${t('orLgR')}</li></ul>
- <div class="olist section">${ORGS.map(o=>`<button data-org="${o.id}" aria-pressed="false" aria-haspopup="dialog"><span>${ic(o.icon)}</span><span>${orgName(o)}</span></button>`).join('')}</div>`;
+ <ul class="mleg"><li>${lg('<circle cx="13" cy="8" r="6.5" fill="#F3DE8A" stroke="#6B3A63" stroke-width="2"/>')}${t('kis_t')}</li><li>${lg('<circle cx="13" cy="8" r="7" fill="#6B3A63"/>')}${t('orLgC')}</li><li>${lg('<rect x="2" y="2" width="22" height="12" rx="3" fill="#DCE6CF" stroke="#8FA577" stroke-width="1.5"/>')}${t('gardenName')}</li><li>${lg('<path d="M1 8h24" stroke="#E0762A" stroke-width="4" stroke-dasharray="6 3"/>')}${t('orLgW')}</li><li>${lg('<path d="M1 8h24" stroke="#A9679D" stroke-width="3" stroke-dasharray="9 5"/>')}${t('orLgR')}</li></ul>
+ <div class="olist section">${[KIS,...ORGS].map(o=>`<button data-org="${o.id}" aria-pressed="false" aria-haspopup="dialog"${o.kis?' class="kis"':''}><span>${ic(o.icon)}</span><span>${orgName(o)}</span></button>`).join('')}</div>`;
 }
 /* Tapping a center (pin, building or list row) opens its info sheet and shows the way there */
 let orgBack=null;
 function markOrg(){$screen.querySelectorAll('[data-org]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.org===orgSel))}
 function pickOrg(id){
- const o=ORGS.find(x=>x.id===id),a=document.activeElement,m=document.getElementById('omap');if(!document.getElementById('osheet'))orgBack=a&&a.dataset&&a.dataset.org;
+ const o=PLACES.find(x=>x.id===id),a=document.activeElement,m=document.getElementById('omap');if(!document.getElementById('osheet'))orgBack=a&&a.dataset&&a.dataset.org;
  orgSel=id;markOrg();document.getElementById('osheet')?.remove();
  const d=document.createElement('div');d.id='osheet';d.className='osheet';d.setAttribute('role','dialog');d.setAttribute('aria-label',orgName(o));
  d.innerHTML=`<button class="ox" data-orgx aria-label="${esc(t('orClose'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>${orgCard()}`;
@@ -510,13 +531,15 @@ function closeOrg(whole=true){const d=document.getElementById('osheet');orgSel=n
 /* Information map: the drawing is ours (mapdata.js, from OpenStreetMap geometry); Leaflet only gives pan, zoom and pins. If it cannot load, the list and cards still work. */
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* side of the pin where its name goes, so names do not cover each other */
-const MAPLAB={lib:'r',hagra:'t',mesila:'b',haratzif:'t',shapira:'t',dror:'b',cec:'r'};
+const MAPLAB={lib:'r',hagra:'t',mesila:'b',haratzif:'t',shapira:'t',dror:'b',cec:'r',kis:'l',z_art:'l',z_anchor:'b',z_play:'l',z_music:'t',z_meet:'b'};
 const MAPST={levinsky:'Levinsky',gdud:'HaGdud HaIvri',harzion:'Har Zion',begin:'Begin',salame:'Salame',hagana:'HaHagana',levanda:'Levanda',ns:'Neve Shaanan',salant:'Israel MiSalant',chlenov:'Chlenov',wolfson:'Wolfson',rakevet:'HaRakevet'};
 let lmap=null,leafletP=null,walkTag=null;
 function loadLeaflet(){return leafletP||=new Promise((ok,no)=>{const u='https://unpkg.com/leaflet@1.9.4/dist/leaflet';
  const c=document.createElement('link');c.rel='stylesheet';c.href=u+'.css';c.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';c.crossOrigin='';
  const s=document.createElement('script');s.src=u+'.js';s.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';s.crossOrigin='';
  let n=0;const done=()=>++n===2&&ok();c.onload=done;s.onload=done;c.onerror=s.onerror=()=>{leafletP=null;no()};document.head.append(c,s)})}
+/* coordinates -> drawing units */
+function mxy(ll){const b=MAPDATA.b,c=L.CRS.EPSG3857,A=c.project(L.latLng(b[0])),B=c.project(L.latLng(b[1])),q=c.project(L.latLng(ll));return[((q.x-A.x)/(B.x-A.x)*MAPDATA.w).toFixed(1),((B.y-q.y)/(B.y-A.y)*MAPDATA.h).toFixed(1)]}
 function mapSvg(){
  const D=MAPDATA,s=document.createElementNS('http://www.w3.org/2000/svg','svg'),ln=(d,c,w,x='')=>`<path class="ln" d="${d}" stroke="${c}" stroke-width="${w}" ${x}/>`;
  s.setAttribute('viewBox',`0 0 ${D.w} ${D.h}`);s.setAttribute('class','nmap');s.setAttribute('preserveAspectRatio','none');
@@ -528,6 +551,7 @@ function mapSvg(){
   ${ln(D.train,'#B988AF',4)}
   ${ln(D.lrt,'#A9679D',7,'stroke-dasharray="26 16" style="stroke-linecap:butt"')}
   <path class="b" d="${D.bld}"/><path class="b" d="${D.foot.cbs}" style="fill:#EFE5ED;stroke:#A9679D"/>
+  <g id="mKis">${ZONES.map(z=>{const[x,y]=mxy(z.ll);return `<circle class="z" data-foot="${z.id}" cx="${x}" cy="${y}" r="${(11*D.w/((D.b[1][1]-D.b[0][1])*94300)).toFixed(1)}"/>${z.poly?`<path class="zb" data-foot="${z.id}" d="M${z.poly.map(p=>mxy(p).join(' ')).join('L')}Z"/>`:''}`}).join('')}</g>
   <g id="mRoute"></g>
   ${ORGS.map(o=>D.foot[o.id]?`<path class="f" data-foot="${o.id}" d="${D.foot[o.id]}"/>`:'').join('')}
   <g id="mLab">${D.lab.filter(l=>MAPST[l[0]]).map(l=>`<text class="st ${['levinsky','harzion','begin'].includes(l[0])?'':'fine'}" transform="translate(${l[2]} ${l[3]}) rotate(${l[4]})">${esc(isHe()?l[1]:MAPST[l[0]])}</text>`).join('')}
@@ -535,7 +559,7 @@ function mapSvg(){
  return s;
 }
 function mapScale(){const s=lmap&&lmap.getPane('overlayPane').querySelector('.nmap');if(!s)return;const z=lmap.getZoom(),u=MAPDATA.w/(lmap.latLngToLayerPoint([MAPDATA.b[0][0],MAPDATA.b[1][1]]).x-lmap.latLngToLayerPoint(MAPDATA.b[0]).x);
- lmap.getContainer().dataset.z=s.dataset.z=z<15.6?'far':z<16.6?'mid':'near';s.querySelector('#mLab').setAttribute('font-size',((z<15.6?11.5:13.5)*u).toFixed(1));s.querySelector('.gd').setAttribute('dy',z<15.6?'-1.5em':'0')}
+ lmap.getContainer().dataset.z=s.dataset.z=z<15.6?'far':z<16.6?'mid':'near';lmap.getContainer().toggleAttribute('data-close',z>=17.9);s.querySelector('#mLab').setAttribute('font-size',((z<15.6?11.5:13.5)*u).toFixed(1));s.querySelector('.gd').setAttribute('dy',z<15.6?'-1.5em':'0')}
 /* Dotted walking route from the garden to the chosen place, along real streets */
 function showRoute(o){
  if(!lmap)return;const s=lmap.getPane('overlayPane').querySelector('.nmap'),r=o&&MAPDATA.route[o.id],all=document.querySelector('.mall');
@@ -546,7 +570,7 @@ function showRoute(o){
   walkTag=L.marker(c.unproject(L.point(A.x+(B.x-A.x)*q.x/MAPDATA.w,B.y+(A.y-B.y)*q.y/MAPDATA.h)),{interactive:false,keyboard:false,icon:L.divIcon({className:'owalk',html:`<span aria-hidden="true">${ic('walk','sm')}${r[1]}′</span>`,iconSize:null})}).addTo(lmap)}
  if(!o||!o.ll)return;
  const opt={animate:!calm(),duration:.8};all.hidden=false;
- if(r)lmap.flyToBounds([ORGS[0].ll,o.ll],{...opt,paddingTopLeft:[62,112],paddingBottomRight:[62,96],maxZoom:17});else lmap.flyTo(o.ll,17,opt);
+ if(o.kis)lmap.flyToBounds(ZONES.map(z=>z.ll),{...opt,paddingTopLeft:[78,84],paddingBottomRight:[44,134]});else if(r)lmap.flyToBounds([ORGS[0].ll,o.ll],{...opt,paddingTopLeft:[62,112],paddingBottomRight:[62,96],maxZoom:17});else lmap.flyTo(o.ll,17,opt);
 }
 function initMap(){
  document.getElementById('osheet')?.remove();orgSel=null;
@@ -555,7 +579,7 @@ function initMap(){
  loadLeaflet().then(()=>{
   const el=document.getElementById('omap');if(!el||lmap)return;
   const pins=ORGS.filter(o=>o.ll);
-  lmap=L.map(el,{scrollWheelZoom:false,zoomSnap:.25,maxZoom:18.5,maxBounds:MAPDATA.b,maxBoundsViscosity:1});
+  lmap=L.map(el,{scrollWheelZoom:false,zoomSnap:.25,maxZoom:19.5,maxBounds:MAPDATA.b,maxBoundsViscosity:1});
   lmap.attributionControl.setPrefix('').addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
   lmap.setMinZoom(lmap.getBoundsZoom(MAPDATA.b,true));
   const whole=a=>lmap.fitBounds(pins.map(o=>o.ll),{paddingTopLeft:[58,56],paddingBottomRight:[58,66],animate:!!a&&!calm()});lmap.whole=whole;whole();
@@ -563,7 +587,7 @@ function initMap(){
   svg.addEventListener('click',e=>{const f=e.target.closest('[data-foot]');if(f&&f.dataset.foot!=='cbs')pickOrg(f.dataset.foot)});
   lmap.on('zoomend',mapScale);mapScale();
   const C=L.control({position:'topright'});C.onAdd=()=>{const b=L.DomUtil.create('button','mall');b.type='button';b.textContent=t('orAll');b.hidden=true;L.DomEvent.disableClickPropagation(b);b.onclick=()=>{closeOrg();whole(true);b.hidden=true};return b};C.addTo(lmap);
-  pins.forEach(o=>{const m=L.marker(o.ll,{icon:L.divIcon({className:'opin'+(o.shut?' shut':''),html:ic(o.icon)+`<b class="l-${MAPLAB[o.id]}" dir="auto">${(orgName(o).match(/\((\w+)\)/)||[,orgName(o).split(' – ')[0]])[1]}${o.shut?`<small>${t('orShut')}</small>`:''}</b>`,iconSize:[44,44]})}).addTo(lmap).on('click',()=>pickOrg(o.id)),e=m.getElement();
+  PLACES.forEach(o=>{const m=L.marker(o.ll,{icon:L.divIcon({className:'opin'+(o.shut?' shut':'')+(o.kis?o===KIS?' kpin':' kpin zpin':''),html:ic(o.icon)+`<b class="l-${MAPLAB[o.id]}" dir="auto">${o.kis&&o!==KIS?t(o.id+'_s'):(orgName(o).match(/\((\w+)\)/)||[,orgName(o).split(' – ')[0]])[1]}${o.shut?`<small>${t('orShut')}</small>`:''}</b>`,iconSize:[44,44]})}).addTo(lmap).on('click',()=>pickOrg(o.id)),e=m.getElement();
    e.dataset.org=o.id;e.setAttribute('aria-label',orgName(o));e.setAttribute('aria-haspopup','dialog');e.setAttribute('aria-pressed','false')});
  }).catch(e=>{console.warn(e);const el=document.getElementById('omap');if(el)el.hidden=true});
 }

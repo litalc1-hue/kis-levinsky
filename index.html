@@ -248,6 +248,12 @@ fieldset.field legend{padding:0}
 /* Dror sits beside HaRatzif: keep the two pins apart at every zoom */
 .omap .opin[data-org=dror]{left:-40px} .omap[data-z=mid] .opin[data-org=dror]{left:-34px} .omap[data-z=near] .opin[data-org=dror]{left:-20px}
 .omap .opin.shut{background:var(--paper);color:var(--plum-deep);border:2px dashed var(--plum-deep)} .omap .opin small{display:block;font-weight:500;font-size:11.5px;white-space:nowrap}
+.omap .opin .l-l{right:calc(100% + 3px);top:50%;transform:translateY(-50%)} .omap .opin[data-org=kis] b{top:46%;transform:none;max-width:88px} .omap .opin[data-org=dror] b{left:auto;right:-3px;transform:none;white-space:nowrap} .omap .zpin b{white-space:nowrap;max-width:none} .omap[data-close] .opin[data-org=lib]:not([aria-pressed=true]) b,.omap[data-close] .nmap .gd{display:none}
+.omap:not([data-close]) #mKis{display:none}
+.omap .opin.kpin{background:var(--butter);color:var(--plum-night);border-color:var(--plum-deep)} .omap .opin.kpin[aria-pressed=true]{background:#E0762A}
+.omap:not([data-close]) .zpin,.omap[data-close] .kpin:not(.zpin){display:none}
+.omap .opin[data-org=kis]{top:-40px;z-index:800!important} .omap[data-z=mid] .opin[data-org=kis]{top:-32px} .omap[data-z=near] .opin[data-org=kis]{top:-24px}
+.nmap[data-z=far] .gd{display:none} .nmap .z{fill:#E0762A;fill-opacity:.3;cursor:pointer} .nmap .z.on{fill-opacity:.5} .nmap .zb{fill:var(--plum);stroke:var(--plum-deep);stroke-width:1px;vector-effect:non-scaling-stroke;cursor:pointer}
 .omap .opin:focus-visible{outline:3px solid var(--plum-deep);outline-offset:2px;border-radius:50%}
 .omap .owalk{width:auto!important;height:auto!important;white-space:nowrap} .omap .owalk span{display:inline-flex;align-items:center;gap:4px;transform:translate(-50%,-50%);padding:3px 10px 3px 6px;border-radius:var(--r-pill);background:var(--paper);color:#8F4510;font:700 14px/1.2 var(--font);border:2px solid #E0762A} .omap .owalk svg{width:18px;height:18px}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13.5px;color:var(--ink-soft);list-style:none} .mleg li{display:flex;align-items:center;gap:7px} .mleg svg{flex:none}
@@ -265,6 +271,8 @@ fieldset.field legend{padding:0}
 .avatar.bg-lilac{background:var(--lilac)} .avatar.bg-sage{background:var(--sage)}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:#3E8B4E}
 .idea{margin-top:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.75)} .idea .ic{display:inline-block;vertical-align:-4px}
+.zlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .zlist button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border-radius:var(--r-pill);background:var(--cream);font-weight:600;font-size:14.5px;text-align:start} .zlist .ic{width:19px;height:19px}
+.olist .kis>span:first-child{background:var(--butter);color:var(--plum-night);border:2px solid var(--plum-deep)} .olist .kis{font-weight:700}
 .olist{display:grid;gap:8px} .olist button{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 14px 6px;border-radius:16px;background:var(--paper);text-align:start;font-weight:500}
 .olist button>span:first-child{width:36px;height:36px;border-radius:50%;background:var(--plum-deep);color:#fff;display:grid;place-items:center;flex:none} .olist .ic{width:19px;height:19px} .olist button[aria-pressed=true]{background:var(--lilac)}
 
